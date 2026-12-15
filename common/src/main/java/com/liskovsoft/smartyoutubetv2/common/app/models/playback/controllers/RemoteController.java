@@ -30,8 +30,10 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
 import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class RemoteController extends BasePlayerController implements OnDataChange {
     private static final String TAG = RemoteController.class.getSimpleName();
@@ -52,11 +54,15 @@ public class RemoteController extends BasePlayerController implements OnDataChan
     // SmartFin: a phone waiting for approval, see isBlocked
     private static final long BLOCKED_ASK_INTERVAL_MS = 30_000;
     private static final long SESSION_CLOSE_MS = 90_000; // longer than the read timeout of the session
-    private String mBlockedHost;
-    private String mBlockedId;
-    private String mBlockedName;
+    private final Map<String, BlockedPhone> mBlockedPhones = new LinkedHashMap<>(); // by the id of the phone
     private long mBlockedAskedMs;
     private boolean mIsDisconnecting;
+
+    private static class BlockedPhone {
+        String host;
+        String id;
+        String name;
+    }
 
     public RemoteController(Context context) {
         // Start receiving a commands as early as possible
@@ -284,27 +290,32 @@ public class RemoteController extends BasePlayerController implements OnDataChan
     }
 
     /**
-     * SmartFin: second half of the casting handshake (see DialTrustStore). A phone that came from the address of a trusted one,
-     * but has another id, can't control the TV until it's approved on the screen.
+     * SmartFin: second half of the casting handshake (see DialTrustStore). A phone that may only pretend to be a trusted one can't
+     * control the TV until it's approved on the screen. A command doesn't tell which phone sent it, so all of them wait while such
+     * a phone is connected.
      */
     private boolean isBlocked(Command command) {
+        String id = command.getDeviceId() != null ? command.getDeviceId() : "";
+
         if (command.getType() == Command.TYPE_CONNECTED) {
             String host = mRemoteControlData.checkDialPhone(command.getDeviceId());
             if (host != null) {
-                Log.e(TAG, "Unknown phone at the address of a trusted one. Waiting for approval");
-                mBlockedHost = host;
-                mBlockedId = command.getDeviceId();
-                mBlockedName = command.getDeviceName();
-                mBlockedAskedMs = 0;
-            } else if (mBlockedHost != null && !Helpers.equals(mBlockedId, command.getDeviceId()) && !mIsDisconnecting) {
-                mBlockedHost = null; // the trusted phone has joined after all
+                Log.e(TAG, "Unknown phone after a trusted address paired. Waiting for approval");
+                BlockedPhone phone = new BlockedPhone();
+                phone.host = host;
+                phone.id = command.getDeviceId();
+                phone.name = command.getDeviceName();
+                if (mBlockedPhones.put(id, phone) == null) {
+                    mBlockedAskedMs = 0;
+                }
             }
-        } else if (command.getType() == Command.TYPE_DISCONNECTED && mBlockedHost != null
-                && Helpers.equals(mBlockedId, command.getDeviceId())) {
-            mBlockedHost = null;
+        } else if (command.getType() == Command.TYPE_DISCONNECTED) {
+            if (mBlockedPhones.remove(id) != null) {
+                return true; // it has never been connected for the user
+            }
         }
 
-        if (mBlockedHost == null) {
+        if (mBlockedPhones.isEmpty() && !mIsDisconnecting) {
             return false;
         }
 
@@ -316,7 +327,7 @@ public class RemoteController extends BasePlayerController implements OnDataChan
     private void askToAllowPhone() {
         long nowMs = System.currentTimeMillis();
 
-        if (mIsDisconnecting || nowMs - mBlockedAskedMs < BLOCKED_ASK_INTERVAL_MS) {
+        if (mIsDisconnecting || mBlockedPhones.isEmpty() || nowMs - mBlockedAskedMs < BLOCKED_ASK_INTERVAL_MS) {
             return;
         }
 
@@ -329,20 +340,21 @@ public class RemoteController extends BasePlayerController implements OnDataChan
             return;
         }
 
-        String host = mBlockedHost;
-        String id = mBlockedId;
+        BlockedPhone phone = mBlockedPhones.values().iterator().next();
+        String key = phone.id != null ? phone.id : "";
         AppDialogPresenter dialog = AppDialogPresenter.instance(activity);
-        String title = activity.getString(R.string.dial_new_device_title, mBlockedName != null ? mBlockedName : host);
+        String title = activity.getString(R.string.dial_new_device_title, phone.name != null ? phone.name : phone.host);
 
         List<OptionItem> options = new ArrayList<>();
         options.add(UiOptionItem.from(activity.getString(R.string.dial_allow_once), option -> {
             dialog.goBack();
-            mBlockedHost = null;
+            mRemoteControlData.allowDialPhoneOnce(phone.id);
+            onPhoneAllowed(key);
         }));
         options.add(UiOptionItem.from(activity.getString(R.string.dial_always_allow), option -> {
             dialog.goBack();
-            mBlockedHost = null;
-            mRemoteControlData.addDialTrustedPhone(host, id);
+            mRemoteControlData.addDialTrustedPhone(phone.host, phone.id);
+            onPhoneAllowed(key);
         }));
         options.add(UiOptionItem.from(activity.getString(R.string.dial_deny_disconnect), option -> {
             dialog.goBack();
@@ -353,17 +365,20 @@ public class RemoteController extends BasePlayerController implements OnDataChan
         dialog.showDialog(title);
     }
 
+    private void onPhoneAllowed(String key) {
+        mBlockedPhones.remove(key);
+        mBlockedAskedMs = 0; // the next one, if any
+    }
+
     /**
      * YouTube has no command to disconnect one phone, so this TV gets a new session id. Commands of the old session are ignored
      * until it's closed.
      */
     private void disconnectAllPhones() {
         mIsDisconnecting = true;
+        mBlockedPhones.clear(); // NOTE: one that joins meanwhile stays blocked
         RxHelper.execute(mRemoteControlService.resetDataObserve());
-        Utils.postDelayed(() -> {
-            mIsDisconnecting = false;
-            mBlockedHost = null;
-        }, SESSION_CLOSE_MS);
+        Utils.postDelayed(() -> mIsDisconnecting = false, SESSION_CLOSE_MS);
     }
 
     private void processCommand(Command command) {

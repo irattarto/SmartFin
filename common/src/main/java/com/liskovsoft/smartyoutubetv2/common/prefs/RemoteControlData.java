@@ -108,12 +108,16 @@ public class RemoteControlData extends DataChangeBase {
         persistState();
     }
 
+    public void allowDialPhoneOnce(String deviceId) {
+        mDialTrust.allowOnce(deviceId);
+    }
+
     public void onDialPairing(String host) {
         mDialTrust.onPairing(host, System.currentTimeMillis());
     }
 
     /**
-     * @return address of the phone if it isn't the one that was trusted at this address, otherwise null
+     * @return address of the phone if it isn't known and a trusted address has paired, otherwise null
      */
     public String checkDialPhone(String deviceId) {
         String host = mDialTrust.onPhoneJoined(deviceId, System.currentTimeMillis());

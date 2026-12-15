@@ -1,8 +1,10 @@
 package com.liskovsoft.smartyoutubetv2.common.misc;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 
 /**
  * SmartFin: the phones the user chose to "Always allow" for casting (DIAL).<br/>
@@ -19,6 +21,12 @@ public class DialTrustStore {
     private final List<Phone> mPhones = new ArrayList<>();
     private String mPendingHost;
     private long mPendingSinceMs;
+    /**
+     * The trusted address a pairing came from, since the app started. The phone that paired may join at any time later, so there is
+     * no time limit: from then on every unknown phone needs an approval.
+     */
+    private String mGuardedHost;
+    private final Set<String> mAllowedIds = new HashSet<>(); // allowed once: till the app restarts
 
     private static class Phone {
         String host; // null: the address was taken over by another device
@@ -66,40 +74,54 @@ public class DialTrustStore {
     public synchronized void onPairing(String host, long nowMs) {
         mPendingHost = host;
         mPendingSinceMs = nowMs;
+
+        Phone phone = findByHost(host);
+        if (phone != null && phone.id != null) {
+            mGuardedHost = host;
+        }
+    }
+
+    /**
+     * The user approved the phone for now
+     */
+    public synchronized void allowOnce(String id) {
+        if (isValidId(id)) {
+            mAllowedIds.add(id);
+        }
     }
 
     /**
      * A phone joined the session.
-     * @return the address if an unknown phone came from the address of a trusted one, otherwise null
+     * @return the address of the trusted phone this one may pretend to be: it should be approved first. Otherwise null.
      */
     public synchronized String onPhoneJoined(String id, long nowMs) {
-        String host = mPendingHost;
-
-        if (host == null || nowMs - mPendingSinceMs > JOIN_WINDOW_MS) { // e.g. a phone linked with the TV code
-            mPendingHost = null;
-            return null;
-        }
-
+        boolean isPairing = mPendingHost != null && nowMs - mPendingSinceMs <= JOIN_WINDOW_MS;
+        String host = isPairing ? mPendingHost : null;
         Phone expected = findByHost(host);
         Phone known = findById(id);
 
         if (known != null) { // the right phone, maybe at a new address
-            mPendingHost = null;
-            if (known != expected) {
+            if (isPairing && known != expected) {
                 release(host);
                 known.host = host;
             }
+            mPendingHost = null;
             known.lastUsedMs = nowMs;
             return null;
         }
 
-        if (expected == null) { // allowed once
-            mPendingHost = null;
+        if (id != null && mAllowedIds.contains(id)) {
             return null;
         }
 
-        if (expected.id == null) { // first time after "Always allow" (or trusted by an older version): remember the id
-            if (id != null && !id.isEmpty()) {
+        if (isPairing && expected == null) { // the user has just chosen "Allow once"
+            mPendingHost = null;
+            allowOnce(id);
+            return null;
+        }
+
+        if (isPairing && expected.id == null) { // first time after "Always allow" (or trusted by an older version): remember the id
+            if (isValidId(id)) {
                 mPendingHost = null;
                 expected.id = id;
                 expected.lastUsedMs = nowMs;
@@ -107,12 +129,12 @@ public class DialTrustStore {
             return null;
         }
 
-        // Not cleared: the trusted phone may still join within the window
-        return host;
+        return mGuardedHost; // null: no trusted phone has paired, e.g. this one is linked with the TV code
     }
 
     public synchronized void clear() {
         mPhones.clear();
+        mAllowedIds.clear();
         mPendingHost = null;
     }
 
@@ -165,7 +187,7 @@ public class DialTrustStore {
     private void add(String host, String id, long nowMs) {
         Phone phone = new Phone();
         phone.host = host;
-        phone.id = id != null && id.contains(DELIM) ? null : id;
+        phone.id = isValidId(id) ? id : null;
         phone.lastUsedMs = nowMs;
         mPhones.add(phone);
     }
@@ -193,6 +215,13 @@ public class DialTrustStore {
                 iterator.remove();
             }
         }
+    }
+
+    /**
+     * The id comes from the phone: it shouldn't be able to break the saved data
+     */
+    private static boolean isValidId(String id) {
+        return id != null && id.matches("[\\w.:=+/-]{1,128}");
     }
 
     private Phone findByHost(String host) {
