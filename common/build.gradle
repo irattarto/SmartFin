@@ -94,7 +94,7 @@ dependencies {
     implementation 'androidx.browser:browser:' + browserXVersion
 
     // SmartFin: QR codes generated on the device (no online QR service)
-    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.google.zxing:core:3.5.4'
 
     implementation 'androidx.core:core-ktx:' + kotlinCoreXVersion
     implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:' + kotlinVersion

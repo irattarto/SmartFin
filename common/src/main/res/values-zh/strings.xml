@@ -258,7 +258,6 @@
     <string name="news_row_name">新闻</string>
     <string name="breaking_news_row_name">突发新闻</string>
     <string name="covid_news_row_name">COVID-19新闻</string>
-    <string name="enable_voice_search">启用全局搜索（需要固件支持）</string>
     <string name="subscribe_unsubscribe_from_channel">订阅/退订频道</string>
     <string name="app_backup_restore">备份/恢复</string>
     <string name="app_backup">备份应用数据</string>
@@ -559,7 +558,6 @@
     <string name="unlock_all_formats_desc">某些设备的固件会错误地将某些格式报告为不受支持，即使这些格式实际上是支持的。\n（例如，1080p智能电视往往会将4k视频报告为不受支持）。</string>
     <string name="okhttp_desc">此网络引擎速度最慢，但稳定性极佳。</string>
     <string name="select_channel_section">从ATV频道启动应用时打开对应分区</string>
-    <string name="enable_voice_search_desc">官方应用将被所谓的“桥接器”取代。桥接器有助于将全局搜索请求转发到我们的应用。</string>
     <string name="enable_master_password">启用主密码</string>
     <string name="enter_master_password">输入主密码</string>
     <string name="disable_stream_buffer">禁用直播流缓冲</string>
@@ -733,7 +731,6 @@
     <string name="player_time_stretching_desc">变速时保持语音自然。可能会显著降低某些设备的性能。</string>
     <string name="queue_respects_playback_mode">队列遵循播放模式</string>
     <string name="ignore_short_segments">忽略短暂片段</string>
-    <string name="install_bridge">安装ATV/Amazon桥接器</string>
     <string name="fix_empty_subs_and_channels">修复空白订阅和频道</string>
     <string name="local_backup_not_supported">由于系统限制，Android TV 11及以上版本不支持自动备份。请改用Google云端硬盘。</string>
     <string name="sidebar_notification">在侧边栏显示通知</string>

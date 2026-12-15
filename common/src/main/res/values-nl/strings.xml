@@ -261,7 +261,6 @@
     <string name="news_row_name">Nieuws</string>
     <string name="breaking_news_row_name">Belangrijk nieuws</string>
     <string name="covid_news_row_name">Coronanieuws</string>
-    <string name="enable_voice_search">Spraakgestuurd zoeken inschakelen</string>
     <string name="subscribe_unsubscribe_from_channel">(De)abonneren op kanaal</string>
     <string name="app_backup_restore">Back-up/Herstel</string>
     <string name="app_backup">Gegevens back-uppen</string>
@@ -565,7 +564,6 @@
     <string name="unlock_all_formats">Ontgrendel alle videoformaten</string>
     <string name="okhttp_desc">Deze netwerkengine is het langzaamst, maar is wel stabiel.</string>
     <string name="select_channel_section">Open de overeenkomstige sectie wanneer de app wordt gestart vanuit ATV-kanalen</string>
-    <string name="enable_voice_search_desc">De officiële app wordt vervangen door een zogenaamde \"bridge\". Een bridge helpt om wereldwijde zoekopdrachten over te brengen naar onze app.</string>
     <string name="enable_master_password">Hoofdwachtwoord inschakelen</string>
     <string name="enter_master_password">Voer het hoofdwachtwoord in</string>
     <string name="disable_stream_buffer">Buffer op streams uitschakelen</string>
@@ -718,7 +716,6 @@
     <string name="player_time_stretching_desc">Behoudt de natuurlijke stem bij het veranderen van de snelheid. Kan de prestaties op sommige apparaten aanzienlijk verminderen.</string>
     <string name="queue_respects_playback_mode">Wachtrij respecteert afspeelmodus</string>
     <string name="ignore_short_segments">Negeer korte segmenten</string>
-    <string name="install_bridge">Installeer ATV/Amazon bridge</string>
     <string name="fix_empty_subs_and_channels">Fix lege Abonnementen en Kanalen</string>
     <string name="local_backup_not_supported">Automatische back-up op Android TV 11+ wordt niet ondersteund door systeem restricties. Gebruik in plaats van Gdrive hiervoor.</string>
     <string name="default_option">Standaard</string>

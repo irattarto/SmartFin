@@ -4,7 +4,7 @@
 
 SmartFin is a YouTube client for **Android TV boxes, Android TVs and Android projectors** that you control with a remote. It is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) by yuliskov. It keeps almost all of SmartTube's features, adds security fixes, and is tuned for remote control on TV boxes and projectors.
 
-> **Status: stable, version 1.1.0** (based on SmartTube 32.80 with the playback fixes of 32.81). Download it from [Releases](https://github.com/irattarto/SmartFin/releases/latest); the app updates itself from there. Please report problems in [Issues](https://github.com/irattarto/SmartFin/issues).
+> **Status: stable, version 1.2.0** (based on SmartTube 32.80 with the playback fixes up to 32.97). Download it from [Releases](https://github.com/irattarto/SmartFin/releases/latest); the app updates itself from there. Please report problems in [Issues](https://github.com/irattarto/SmartFin/issues).
 
 ## Compatibility
 
@@ -38,7 +38,7 @@ You can check it with `apksigner verify --print-certs SmartFin_*.apk`.
 - Proxy passwords are masked in logs and given only to the proxy itself.
 - Crash reporting is off. It is included only if you build with your own Firebase project.
 - Outdated libraries with known vulnerabilities were updated: OkHttp 4.12, Gson 2.11, json-path 2.9, protobuf 3.25.5, Retrofit 2.11, Cronet 500 (Chromium 155), dnsjava 3.6.
-- Casting from a phone (DIAL, off by default): a new phone must be approved once on the TV (*Allow once / Always allow / Deny*). Web pages cannot pair, and requests are size- and rate-limited.
+- Casting from a phone (DIAL, off by default): a new phone must be approved once on the TV (*Allow once / Always allow / Deny*). An approved phone is recognised by its YouTube device ID, not only by its network address, and is forgotten after 30 days without use. Web pages cannot pair, and requests are size- and rate-limited.
 - Links from other apps and remote commands are validated, so crafted links or malformed commands can no longer crash the app or inject script.
 
 **TV, remote and projector**

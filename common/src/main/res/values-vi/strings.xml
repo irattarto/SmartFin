@@ -234,7 +234,6 @@
     <string name="popular_uploads_row_name">Tải lên phổ biến</string>
     <string name="breaking_news_row_name">Tin nóng</string>
     <string name="covid_news_row_name">Tin tức về COVID-19</string>
-    <string name="enable_voice_search">Bật tìm kiếm bằng giọng nói (phần cứng và hệ điều hành của thiết bị cần hỗ trợ tính năng này)</string>
     <string name="subscribe_unsubscribe_from_channel">Đăng ký/Hủy đăng ký kênh</string>
     <string name="app_backup_restore">Sao lưu/Phục hồi</string>
     <string name="app_backup">Sao lưu dữ liệu</string>
@@ -669,7 +668,6 @@
     <string name="suggestions">Gợi ý</string>
     <string name="video_feature_hdr">HDR</string>
     <string name="unlock_all_formats_desc">Ở một số thiết bị thì hệ điều hành sẽ báo sai một số định dạng video là \"không được hỗ trợ\", mặc dù thực tế là có.\n(ví dụ như các TV thông minh có độ phân giải 1080p thường sẽ báo không hỗ trợ độ phân giải 4K).</string>
-    <string name="enable_voice_search_desc">Ứng dụng chính thức sẽ được thay thế với một thứ gọi là \"cây cầu\". Một \"cây cầu\" sẽ giúp đỡ trong việc chuyển đổi yêu cầu tìm kiếm tổng quát sang ứng dụng của chúng tôi.</string>
     <string name="sony_frame_drop_fix">Sửa lỗi giảm khung hình #1</string>
     <string name="sony_frame_drop_fix_desc">Sửa lỗi giật lag ở các TV của Sony và một số thiết bị khác. Lưu ý: có thể sẽ có vấn đề với việc đồng bộ hoá âm thanh.</string>
     <string name="amazon_frame_drop_fix">Sửa lỗi giảm khung hình #2</string>
@@ -747,7 +745,6 @@
     <string name="stable_restore">Khôi phục bản ổn định (toàn bộ dữ liệu sẽ bị mất)</string>
     <string name="player_time_stretching_desc">Giữ giọng nói tự nhiên khi thay đổi tốc độ. Có thể làm giảm hiệu năng đáng kể trên một số thiết bị.</string>
     <string name="queue_respects_playback_mode">Hàng đợi tuân theo chế độ phát</string>
-    <string name="install_bridge">Cài đặt cầu nối ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Sửa lỗi Kênh đăng ký và Kênh bị trống</string>
     <string name="rounded_card_corners">Bo tròn góc thẻ</string>
     <string name="prefer_sabr_live">Phát trực tiếp SABR</string>

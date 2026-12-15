@@ -48,7 +48,7 @@ public class FormatSelector {
 
     public boolean match(FormatId formatId, String mimeType) {
         return formatIds.contains(formatId)
-                || (formatIds.isEmpty() && getMimePrefix() != null && mimeType != null && mimeType.toLowerCase().startsWith(getMimePrefix()))
+                || (formatIds.isEmpty() && getMimePrefix() != null && mimeType != null && mimeType.toLowerCase(java.util.Locale.ROOT).startsWith(getMimePrefix()))
                 || Helpers.findFirst(formatIds, fmt -> fmt.hasItag() && formatId.hasItag() && fmt.getItag() == formatId.getItag()) != null;
     }
 

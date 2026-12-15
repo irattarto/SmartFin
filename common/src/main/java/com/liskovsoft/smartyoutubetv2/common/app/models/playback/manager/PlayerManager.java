@@ -13,6 +13,7 @@ public interface PlayerManager extends PlayerEngine, PlayerUI {
     void showBackgroundColor(int colorResId);
     void resetPlayerState();
     boolean isEmbed();
+    boolean isEmbedMuted();
 
     /**
      * SmartFin: frame rate hint for the video surface (Android 11+); no-op where not supported

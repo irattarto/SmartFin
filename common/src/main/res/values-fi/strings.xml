@@ -235,7 +235,6 @@
     <string name="popular_uploads_row_name">Suositut sivustolle lähetetyt videot</string>
     <string name="breaking_news_row_name">Uusimmat uutiset</string>
     <string name="covid_news_row_name">Covid-19 uutisia</string>
-    <string name="enable_voice_search">Käytä äänihakua</string>
     <string name="subscribe_unsubscribe_from_channel">Tilaa/poista kanavan tilaus</string>
     <string name="app_backup_restore">Tallenna/palauta asetukset</string>
     <string name="app_backup">Tallenna asetukset</string>
@@ -526,7 +525,6 @@
     <string name="unlock_all_formats_desc">Joissakin laitteissa laiteohjelmisto ilmoittaa virheellisesti, että jotkin formaatit eivät ole tuettuja, vaikka ne ovatkin.\n  (esim. 1080p-älytelevisiot ilmoittavat yleensä 4k:n olevan tukematon).</string>
     <string name="okhttp_desc">Tämä verkkopino on hitain, mutta sen vakaus on hyvä.</string>
     <string name="select_channel_section">Avaa vastaava osio, kun sovellus on käynnistetty Android TV-kanavista</string>
-    <string name="enable_voice_search_desc">Virallinen sovellus korvataan niin sanotulla sillalla. Silta auttaa siirtämään hakupyynnöt sovellukseemme</string>
     <string name="enable_master_password">Pääsalasanan käyttöönotto</string>
     <string name="enter_master_password">Syötä pääsalasana</string>
     <string name="disable_stream_buffer">Puskurin poistaminen käytöstä videoissa</string>
@@ -726,7 +724,6 @@
     <string name="queue_respects_playback_mode">Toistojono noudattaa toistotilaa</string>
     <string name="play_from_start">Toista alusta</string>
     <string name="ignore_short_segments">Ohita lyhyet video-osiot</string>
-    <string name="install_bridge">Asenna Android TV/Amazon yhteys</string>
     <string name="fix_empty_subs_and_channels">Korjaa tyhjät tilaukset ja kanavat</string>
     <string name="local_backup_not_supported">Automaattista varmuuskopiointia ei tueta Android TV 11:ssä tai sitä uudemmissa versioissa järjestelmärajoitusten vuoksi. Käytä sen sijaan GDrivea.</string>
     <string name="rounded_card_corners">Pyöristä videokorttien kulmat</string>

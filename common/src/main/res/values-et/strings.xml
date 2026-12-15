@@ -255,7 +255,6 @@
     <string name="news_row_name">Uudised</string>
     <string name="breaking_news_row_name">Erakorralised uudised</string>
     <string name="covid_news_row_name">COVID-19 uudised</string>
-    <string name="enable_voice_search">Luba globaalne häälotsing</string>
     <string name="subscribe_unsubscribe_from_channel">Telli/Tühista kanali tellimus</string>
     <string name="app_backup_restore">Varundamine/Taastamine</string>
     <string name="app_backup">Varunda andmed</string>
@@ -551,7 +550,6 @@
     <string name="unlock_all_formats_desc">Mõnes seadmes teatab operatsioonisüsteem valesti, et mõni videovorming pole toetatud, kuigi tegelikkuses on.\n(näiteks 1080p nutitelerid teatavad tihti, et 4K ei toetata).</string>
     <string name="okhttp_desc">Aeglane kuid stabiilne.</string>
     <string name="select_channel_section">Saabudes vidina kaudu ava vastav jaotis</string>
-    <string name="enable_voice_search_desc">Ametlik äpp asendatakse nn sillaga. Sild aitab globaalseid otsingupäringuid meie rakendusse üle kanda.</string>
     <string name="enable_master_password">Kasuta peaparooli</string>
     <string name="enter_master_password">Sisesta peaparool</string>
     <string name="disable_stream_buffer">Keela puhver otseülekannetel</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">Hoiab hääle kiiruse muutmisel loomulikuna. Võib mõnel seadmel jõudlust märkimisväärselt vähendada.</string>
     <string name="queue_respects_playback_mode">Järjekord arvestab taasesitusrežiimi</string>
     <string name="ignore_short_segments">Ignoreeri lühikesi lõike</string>
-    <string name="install_bridge">Paigalda ATV/Amazoni sild</string>
     <string name="fix_empty_subs_and_channels">Paranda tühjad Tellimused ja Kanalid</string>
     <string name="local_backup_not_supported">Automaatne varundus Android TV 11+ seadmetes ei ole süsteemipiirangute tõttu toetatud. Kasuta selle asemel GDrive\'i.</string>
     <string name="rounded_card_corners">Ümardatud kaardinurgad</string>

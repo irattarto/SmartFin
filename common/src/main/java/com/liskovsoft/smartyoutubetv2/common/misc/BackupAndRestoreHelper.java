@@ -21,11 +21,13 @@ import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
 public class BackupAndRestoreHelper implements OnResult {
-    public static final String BACKUP_FOLDER_NAME = "SmartTubeBackup";
+    public static final String BACKUP_FOLDER_NAME = "SmartFinBackup";
+    private static final long MAX_ZIP_BYTES = 64L * 1024 * 1024;
     private static final int REQ_PICK_FILES = 1001;
     private final Context mContext;
     private Runnable mOnSuccess;
@@ -194,6 +196,10 @@ public class BackupAndRestoreHelper implements OnResult {
         }, pendingZip::delete);
     }
 
+    /**
+     * SmartFin: the archive is unpacked next to the current data, and replaces it only after it turned out to be fine
+     * @throws IllegalStateException if the archive is damaged. The current data is kept then.
+     */
     public void unpackTempZip(File tempZip) {
         if (!tempZip.exists()) {
             return;
@@ -203,19 +209,65 @@ public class BackupAndRestoreHelper implements OnResult {
         File mediaDir = FileHelpers.getExternalMediaDirectory(mContext);
         File dataDir = new File(mediaDir, "data");
 
-        // Remove old data
-        if (dataDir.exists()) FileHelpers.delete(dataDir);
+        File stagingDir = new File(mediaDir, "data_import");
+        File oldDataDir = new File(mediaDir, "data_old");
+        FileHelpers.delete(stagingDir);
 
-        if (ZipHelper2.hasRootDir(tempZip, "data")) {
-            // Unpack ZIP with data folder
-            ZipHelper2.unzip(tempZip, mediaDir);
-        } else {
-            // Seems we've packed the contents of the data dir not data itself
-            ZipHelper2.unzip(tempZip, dataDir);
+        try {
+            stagingDir.mkdirs();
+            ZipHelper2.unzip(tempZip, stagingDir);
+
+            // The archive contains the data folder, or only its contents
+            File nestedDir = new File(stagingDir, "data");
+            File newDataDir = nestedDir.isDirectory() ? nestedDir : stagingDir;
+
+            if (!hasFiles(newDataDir)) {
+                throw new IOException("No files in the archive");
+            }
+
+            replaceDir(newDataDir, dataDir, oldDataDir);
+        } catch (IOException e) {
+            throw new IllegalStateException(mContext.getString(R.string.backup_import_broken), e);
+        } finally {
+            FileHelpers.delete(stagingDir);
+            // Delete the temporary ZIP
+            tempZip.delete();
+        }
+    }
+
+    private static void replaceDir(File newDir, File targetDir, File oldDir) throws IOException {
+        // A copy left from an interrupted import: the only one, if there is no data
+        if (oldDir.exists() && !targetDir.exists()) {
+            oldDir.renameTo(targetDir);
+        }
+        FileHelpers.delete(oldDir);
+
+        if (targetDir.exists() && !targetDir.renameTo(oldDir)) {
+            throw new IOException("Can't move the old backup");
         }
 
-        // Delete the temporary ZIP
-        tempZip.delete();
+        if (!newDir.renameTo(targetDir)) {
+            oldDir.renameTo(targetDir);
+            throw new IOException("Can't move the new backup");
+        }
+
+        FileHelpers.delete(oldDir);
+    }
+
+    private static boolean hasFiles(File dir) {
+        File[] files = dir.listFiles();
+
+        if (files == null) {
+            return false;
+        }
+
+        for (File file : files) {
+            if (file.isFile() || hasFiles(file)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void unpackTempZip(Uri zipUri, Runnable onSuccess, OnError onError) {
@@ -234,6 +286,8 @@ public class BackupAndRestoreHelper implements OnResult {
             ex.printStackTrace();
             if (onError != null) {
                 onError.onError(ex);
+            } else { // SmartFin: the import failed silently
+                MessageHelpers.showLongMessage(mContext, ex.getMessage());
             }
         }
     }
@@ -279,22 +333,26 @@ public class BackupAndRestoreHelper implements OnResult {
     }
 
     private void copyUriToFile(Uri uri, File outFile) {
-        try {
-            InputStream in = mContext.getContentResolver().openInputStream(uri);
-            OutputStream out = new FileOutputStream(outFile);
-
-            byte[] buffer = new byte[8192];
-            int len;
-            while ((len = in.read(buffer)) != -1) {
-                out.write(buffer, 0, len);
+        try (InputStream in = mContext.getContentResolver().openInputStream(uri);
+             OutputStream out = new FileOutputStream(outFile)) {
+            if (in == null) {
+                throw new IOException("Can't open the file");
             }
 
-            in.close();
-            out.close();
-
+            byte[] buffer = new byte[8192];
+            long total = 0;
+            int len;
+            while ((len = in.read(buffer)) != -1) {
+                total += len;
+                if (total > MAX_ZIP_BYTES) { // SmartFin: any app can send a file here
+                    throw new IOException("The file is too big");
+                }
+                out.write(buffer, 0, len);
+            }
         } catch (Exception e) {
             e.printStackTrace();
-            throw new IllegalStateException("Failed to copyUriToFile", e);
+            outFile.delete();
+            throw new IllegalStateException("Failed to copy the backup: " + e.getMessage(), e);
         }
     }
 

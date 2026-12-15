@@ -240,7 +240,6 @@
     <string name="popular_uploads_row_name">Populiarūs įkėlimai</string>
     <string name="breaking_news_row_name">Naujienos</string>
     <string name="covid_news_row_name">COVID-19 naujienos</string>
-    <string name="enable_voice_search">Įjungti paiešką balsu</string>
     <string name="subscribe_unsubscribe_from_channel">Prenumeruoti/atšaukti kanalo prenumeratą</string>
     <string name="app_backup_restore">Atsarginės kopijos kūrimas/atstatymas</string>
     <string name="app_backup">Kurti atsarginę duomenų kopiją</string>
@@ -577,7 +576,6 @@
     <string name="unlock_all_formats_desc">Kai kuriuose įrenginiuose programinė įranga klaidingai praneša, kad kai kurie formatai nepalaikomi, nors iš tikrųjų palaikomi.\n(pvz., 1080p išmanieji televizoriai dažnai praneša, kad 4K nepalaikomas).</string>
     <string name="okhttp_desc">Šis tinklo variklis yra lėčiausias, bet pasižymi geru stabilumu.</string>
     <string name="select_channel_section">Atidaryti atitinkamą skiltį, kai programa paleidžiama iš ATV Channels</string>
-    <string name="enable_voice_search_desc">Oficiali programa bus pakeista vadinamuoju „tiltu“. Tiltas padeda perduoti visuotinės paieškos užklausas mūsų programai.</string>
     <string name="enable_master_password">Įjungti pagrindinį slaptažodį</string>
     <string name="enter_master_password">Įveskite pagrindinį slaptažodį</string>
     <string name="disable_stream_buffer">Išjungti transliacijų buferį</string>
@@ -738,7 +736,6 @@
     <string name="player_time_stretching_desc">Išlaiko natūralų balsą keičiant greitį. Kai kuriuose įrenginiuose gali ženkliai sumažinti našumą.</string>
     <string name="queue_respects_playback_mode">Eilė atsižvelgia į atkūrimo režimą</string>
     <string name="ignore_short_segments">Ignoruoti trumpus segmentus</string>
-    <string name="install_bridge">Įdiegti ATV/Amazon tiltą</string>
     <string name="fix_empty_subs_and_channels">Ištaisyti tuščias Prenumeratas ir Kanalus</string>
     <string name="local_backup_not_supported">Automatinė atsarginė kopija „Android TV 11+“ nepalaikoma dėl sistemos apribojimų. Vietoj to naudokite GDrive.</string>
     <string name="rounded_card_corners">Suapvalinti kortelių kampai</string>

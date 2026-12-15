@@ -266,7 +266,6 @@
     <string name="news_row_name">ニュース</string>
     <string name="breaking_news_row_name">ニュース速報</string>
     <string name="covid_news_row_name">COVID-19 のニュース</string>
-    <string name="enable_voice_search">グローバル音声検索を有効化 (ファームウェアが対応している必要があります)</string>
     <string name="subscribe_unsubscribe_from_channel">チャンネルを登録または登録を解除</string>
     <string name="app_backup_restore">バックアップと復元</string>
     <string name="app_backup">アプリデータをバックアップ</string>
@@ -577,7 +576,6 @@
     <string name="unlock_all_formats_desc">一部のデバイスにおいて、ファームウェアが対応しているフォーマットを非対応と誤認識します。\n(例: 1080p のスマートテレビは、4K に非対応と認識する傾向があります)</string>
     <string name="okhttp_desc">このネットワークエンジンは低速ですが、良好な安定性があります。</string>
     <string name="select_channel_section">ATV チャンネルから起動した際に対応したセクションを開く</string>
-    <string name="enable_voice_search_desc">公式アプリを「ブリッジ」に置き換えます。これには、グローバル検索リクエストをこのアプリへ転送する役割があります。</string>
     <string name="enable_master_password">マスターパスワードを有効化する</string>
     <string name="enter_master_password">マスターパスワードを入力</string>
     <string name="disable_stream_buffer">ライブ配信のバッファを無効化する</string>
@@ -736,7 +734,6 @@
     <string name="player_time_stretching_desc">再生速度を変更した際、音声を自然に保ちます。端末によってはパフォーマンスが低下します。</string>
     <string name="queue_respects_playback_mode">キューを再生モードに準拠させる</string>
     <string name="ignore_short_segments">短いセグメントを無視する</string>
-    <string name="install_bridge">ブリッジアプリをインストール</string>
     <string name="fix_empty_subs_and_channels">空白の登録チャンネルとチャンネル欄を修正</string>
     <string name="local_backup_not_supported">システム制限のため、Android 11 以降では自動バックアップに対応していません。Google Drive を使用してください。</string>
     <string name="rounded_card_corners">カードを角丸にする</string>

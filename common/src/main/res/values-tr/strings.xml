@@ -267,7 +267,6 @@
     <string name="news_row_name">Haberler</string>
     <string name="breaking_news_row_name">Son dakika haberleri</string>
     <string name="covid_news_row_name">COVID-19 haberleri</string>
-    <string name="enable_voice_search">Genel aramayı etkinleştir (aygıt yazılımı desteği gerekli)</string>
     <string name="subscribe_unsubscribe_from_channel">Kanala Abone ol/Aboneliği iptal et</string>
     <string name="app_backup_restore">Yedekle/Geri al</string>
     <string name="app_backup">Uygulama verilerini yedekle</string>
@@ -578,7 +577,6 @@
     <string name="unlock_all_formats_desc">Bazı cihazlarda aygıt yazılımı, desteklense bile bazı biçimlerin desteklenmediğini hatalı bir şekilde bildirir.\n(ör. 1080p akıllı TV\'ler genellikle 4k\'yı desteklenmiyor olarak bildirir).</string>
     <string name="okhttp_desc">Bu ağ motoru en yavaş olanıdır ancak iyi bir kararlılığa sahiptir.</string>
     <string name="select_channel_section">Uygulama ATV Kanallarından açıldığında ilgili bölümü aç</string>
-    <string name="enable_voice_search_desc">Resmi uygulama sözde bir köprü ile değiştirilecek. Bir köprü, genel arama isteklerini uygulamamıza aktarmaya yardımcı olur.</string>
     <string name="enable_master_password">Ana şifreyi etkinleştir</string>
     <string name="enter_master_password">Ana şifreyi gir</string>
     <string name="disable_stream_buffer">Canlı yayınlarda ara belleği devre dışı bırak</string>
@@ -750,7 +748,6 @@
     <string name="comments_disabled">Bu videoda yorumlar devre dışı bırakıldı</string>
     <string name="prefer_sabr_live">SABR canlı yayınları</string>
     <string name="prefer_sabr_live_desc">Deneysel SABR canlı yayınları. Yalnızca normal canlı yayınlarda sorun yaşıyorsanız etkinleştirin.</string>
-    <string name="install_bridge">ATV/Amazon köprüsünü yükle</string>
     <string name="fix_empty_subs_and_channels">Boş Abonelikleri ve Kanalları düzelt</string>
     <string name="remote_control_dial">YouTube yayın listesinde göster (DIAL)</string>
     <string name="live_edge">Canlı yayından geri kalmama</string>

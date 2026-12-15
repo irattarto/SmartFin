@@ -267,7 +267,6 @@
     <string name="news_row_name">News</string>
     <string name="breaking_news_row_name">Breaking news</string>
     <string name="covid_news_row_name">COVID-19 news</string>
-    <string name="enable_voice_search">Enable global search (firmware support needed)</string>
     <string name="subscribe_unsubscribe_from_channel">Subscribe/Unsubscribe from the channel</string>
     <string name="app_backup_restore">Backup/Restore</string>
     <string name="app_backup">Backup app data</string>
@@ -578,7 +577,6 @@
     <string name="unlock_all_formats_desc">On some devices the firmware incorrectly reports some formats as unsupported, even if they are.\n(e.g. 1080p smart TVs tend to report 4k as not supported).</string>
     <string name="okhttp_desc">This network engine is the slowest one but has good stability.</string>
     <string name="select_channel_section">Open corresponding section when the app launched from ATV Channels</string>
-    <string name="enable_voice_search_desc">The official app will be replaced with a so-called \"bridge\". A bridge helps to transfer global search requests to our app.</string>
     <string name="enable_master_password">Enable master password</string>
     <string name="enter_master_password">Enter master password</string>
     <string name="disable_stream_buffer">Disable buffer on streams</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">Keeps voice natural when changing speed. May significantly reduce performance on some devices.</string>
     <string name="queue_respects_playback_mode">Queue respects playback mode</string>
     <string name="ignore_short_segments">Ignore short segments</string>
-    <string name="install_bridge">Install ATV/Amazon bridge</string>
     <string name="fix_empty_subs_and_channels">Fix empty Subscriptions and Channels</string>
     <string name="local_backup_not_supported">Auto backup on Android TV 11+ is not supported due to system restrictions. Use GDrive instead.</string>
     <string name="rounded_card_corners">Rounded card corners</string>
@@ -769,8 +766,11 @@
     <string name="dial_device_paired">A phone paired with SmartFin for casting (DIAL)</string>
     <string name="dial_new_device_title">Phone %s wants to cast to SmartFin</string>
     <string name="dial_allow_once">Allow once</string>
-    <string name="dial_always_allow">Always allow this phone</string>
+    <string name="dial_always_allow">Always allow this phone (until unused for 30 days)</string>
     <string name="dial_deny">Deny</string>
+    <string name="dial_deny_disconnect">Deny and disconnect all phones</string>
+    <string name="backup_import_broken">The backup file is damaged or isn\'t a backup. Your current backup was kept.</string>
+    <string name="donation_smarttube">Support the SmartTube developer (original app)</string>
     <string name="dial_open_app_to_allow">A new phone wants to cast. Open SmartFin to allow it.</string>
     <string name="dial_forget_devices">Forget trusted casting phones</string>
     <string name="dial_forget_devices_done">Trusted casting phones removed</string>

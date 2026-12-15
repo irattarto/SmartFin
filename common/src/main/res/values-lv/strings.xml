@@ -266,7 +266,6 @@
     <string name="news_row_name">Ziņas</string>
     <string name="breaking_news_row_name">Jaunākās ziņas</string>
     <string name="covid_news_row_name">COVID-19 ziņas</string>
-    <string name="enable_voice_search">Iespējot globālo meklēšanu (nepieciešams aparātprogrammatūras atbalsts)</string>
     <string name="subscribe_unsubscribe_from_channel">Abonēt kanālu/atcelt abonēšanu</string>
     <string name="app_backup_restore">Dublēšana/atjaunošana</string>
     <string name="app_backup">Dublēt lietotnes datus</string>
@@ -577,7 +576,6 @@
     <string name="unlock_all_formats_desc">Dažās ierīcēs aparātprogrammatūra kļūdaini ziņo, ka daži formāti netiek atbalstīti, lai gan tie tiek atbalstīti.\n(piemēram, 1080p viedie televizori mēdz ziņot, ka 4K netiek atbalstīts).</string>
     <string name="okhttp_desc">Šis tīkla dzinējs ir lēnākais, bet tam ir laba stabilitāte.</string>
     <string name="select_channel_section">Atvērt atbilstošo sadaļu, kad lietotne tiek palaista no ATV Channels</string>
-    <string name="enable_voice_search_desc">Oficiālā lietotne tiks aizstāta ar tā saukto „tiltu“. Tilts palīdz pārsūtīt globālās meklēšanas pieprasījumus uz mūsu lietotni.</string>
     <string name="enable_master_password">Iespējot galveno paroli</string>
     <string name="enter_master_password">Ievadiet galveno paroli</string>
     <string name="disable_stream_buffer">Atspējot buferi straumēm</string>
@@ -738,7 +736,6 @@
     <string name="player_time_stretching_desc">Saglabā dabisku balsi, mainot ātrumu. Dažās ierīcēs var ievērojami samazināt veiktspēju.</string>
     <string name="queue_respects_playback_mode">Rinda ņem vērā atskaņošanas režīmu</string>
     <string name="ignore_short_segments">Ignorēt īsus segmentus</string>
-    <string name="install_bridge">Instalēt ATV/Amazon tiltu</string>
     <string name="fix_empty_subs_and_channels">Labot tukšos Abonementus un Kanālus</string>
     <string name="local_backup_not_supported">Automātiskais dublējums Android TV 11+ netiek atbalstīts sistēmas ierobežojumu dēļ. Tā vietā izmantojiet GDrive.</string>
     <string name="rounded_card_corners">Noapaļoti kartīšu stūri</string>

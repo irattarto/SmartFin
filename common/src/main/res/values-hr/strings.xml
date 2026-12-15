@@ -244,7 +244,6 @@
     <string name="popular_uploads_row_name">Popularna slanja</string>
     <string name="breaking_news_row_name">Prijelomne vijesti</string>
     <string name="covid_news_row_name">COVID-19 vijesti</string>
-    <string name="enable_voice_search">Omogući glasovnu pretragu</string>
     <string name="subscribe_unsubscribe_from_channel">Pretplati se/Ukini pretplatu s kanala</string>
     <string name="app_backup_restore">Sigurnosno kopiranje/Obnova</string>
     <string name="app_backup">Sigurnosno kopiraj podatke</string>
@@ -580,7 +579,6 @@
     <string name="unlock_all_formats_desc">Na nekim uređajima firmware pogrešno javlja da neki formati nisu podržani, iako jesu.\n(npr. pametni televizori od 1080p često javljaju da 4K nije podržan).</string>
     <string name="okhttp_desc">Ovaj mrežni mehanizam je najsporiji, ali ima dobru stabilnost.</string>
     <string name="select_channel_section">Otvori odgovarajući odjeljak kada se aplikacija pokrene iz ATV Channels</string>
-    <string name="enable_voice_search_desc">Službena aplikacija bit će zamijenjena takozvanim „mostom“. Most pomaže u prosljeđivanju globalnih zahtjeva za pretraživanje našoj aplikaciji.</string>
     <string name="enable_master_password">Omogući glavnu lozinku</string>
     <string name="enter_master_password">Unesite glavnu lozinku</string>
     <string name="disable_stream_buffer">Onemogući međuspremnik na streamovima</string>
@@ -741,7 +739,6 @@
     <string name="player_time_stretching_desc">Zadržava prirodan glas pri promjeni brzine. Na nekim uređajima može znatno smanjiti performanse.</string>
     <string name="queue_respects_playback_mode">Red čekanja poštuje način reprodukcije</string>
     <string name="ignore_short_segments">Zanemari kratke segmente</string>
-    <string name="install_bridge">Instaliraj ATV/Amazon most</string>
     <string name="fix_empty_subs_and_channels">Ispravi prazne Pretplate i Kanale</string>
     <string name="local_backup_not_supported">Automatska sigurnosna kopija na Android TV 11+ nije podržana zbog ograničenja sustava. Umjesto toga koristite GDrive.</string>
     <string name="rounded_card_corners">Zaobljeni kutovi kartica</string>

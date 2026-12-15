@@ -260,7 +260,6 @@
     <string name="news_row_name">Berita</string>
     <string name="breaking_news_row_name">Berita utama</string>
     <string name="covid_news_row_name">Berita COVID-19</string>
-    <string name="enable_voice_search">Aktifkan penelusuran suara</string>
     <string name="subscribe_unsubscribe_from_channel">Subscribe/Unsubscribe dari channel</string>
     <string name="app_backup_restore">Cadangkan/Pulihkan</string>
     <string name="app_backup">Cadangkan data aplikasi</string>
@@ -553,7 +552,6 @@
     <string name="unlock_all_formats_desc">Pada beberapa perangkat, firmware salah melaporkan beberapa format sebagai format yang tidak didukung, meskipun sebenarnya format tersebut didukung.\n(misalnya, smart TV 1080p cenderung melaporkan 4k sebagai tidak didukung).</string>
     <string name="okhttp_desc">Mesin jaringan ini adalah yang paling lambat tetapi memiliki stabilitas yang baik.</string>
     <string name="select_channel_section">Buka bagian yang sesuai saat aplikasi diluncurkan dari ATV Channel</string>
-    <string name="enable_voice_search_desc">Aplikasi resmi akan digantikan dengan apa yang disebut \"bridge\". Bridge membantu mentransfer permintaan penelusuran global ke aplikasi kami.</string>
     <string name="enable_master_password">Aktifkan kata sandi utama</string>
     <string name="enter_master_password">Masukkan kata sandi utama</string>
     <string name="disable_stream_buffer">Nonaktifkan buffer pada stream</string>
@@ -736,7 +734,6 @@
     <string name="player_time_stretching_desc">Jaga suara tetap terdengar alami saat mengubah kecepatan. Mungkin akan berat di beberapa perangkat.</string>
     <string name="queue_respects_playback_mode">Sesuaikan antrean dengan mode pemutaran</string>
     <string name="ignore_short_segments">Abaikan segmen pendek</string>
-    <string name="install_bridge">Instal bridge ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Perbaiki Subscription dan Channel yang kosong</string>
     <string name="local_backup_not_supported">Pencadangan otomatis di Android TV 11+ tidak didukung karena pembatasan sistem. Gunakan Google Drive.</string>
     <string name="rounded_card_corners">Kartu rounded corner</string>

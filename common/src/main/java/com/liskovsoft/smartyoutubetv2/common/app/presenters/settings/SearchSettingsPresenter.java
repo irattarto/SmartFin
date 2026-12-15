@@ -33,11 +33,7 @@ public class SearchSettingsPresenter extends BasePresenter<Void> {
         appendSpeechRecognizerCategory(settingsPresenter);
         appendMiscCategory(settingsPresenter);
 
-        settingsPresenter.showDialog(getContext().getString(R.string.dialog_search), () -> {
-            if (mSearchData.isSearchHistoryDisabled()) {
-                MediaServiceManager.instance().clearSearchHistory();
-            }
-        });
+        settingsPresenter.showDialog(getContext().getString(R.string.dialog_search));
     }
 
     private void appendSpeechRecognizerCategory(AppDialogPresenter settingsPresenter) {
@@ -70,6 +66,7 @@ public class SearchSettingsPresenter extends BasePresenter<Void> {
                 option -> mGeneralData.setSearchExitShortcut(option.isSelected() ? GeneralData.EXIT_DOUBLE_BACK : GeneralData.EXIT_SINGLE_BACK),
                 mGeneralData.getSearchExitShortcut() == GeneralData.EXIT_DOUBLE_BACK));
 
+        // SmartFin: only hides the history in the app. It also deleted the search history of the whole Google account
         options.add(UiOptionItem.from(getContext().getString(R.string.disable_search_history),
                 option -> mSearchData.setSearchHistoryDisabled(option.isSelected()),
                 mSearchData.isSearchHistoryDisabled()));

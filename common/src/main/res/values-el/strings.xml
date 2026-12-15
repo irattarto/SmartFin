@@ -238,7 +238,6 @@
     <string name="popular_uploads_row_name">Δημοφιλείς μεταφορτώσεις</string>
     <string name="breaking_news_row_name">Έκτακτες ειδήσεις</string>
     <string name="covid_news_row_name">Ειδήσεις για COVID-19 </string>
-    <string name="enable_voice_search">Ενεργοποίηση φωνητικής αναζήτησης</string>
     <string name="subscribe_unsubscribe_from_channel">Εγγραφή/Απεγγραφή από το κανάλι</string>
     <string name="app_backup_restore">Αντίγραφο ασφαλείας/επαναφορά</string>
     <string name="app_backup">Αντίγραφο ασφαλείας δεδομένων</string>
@@ -526,7 +525,6 @@
     <string name="unlock_all_formats_desc">Σε κάποιες συσκευές, το λογισμικό αναφέρει εσφαλμένα κάποιες μορφές ως μη υποστηριζόμενες ακόμα και αν είναι.\n(πχ 1080p smart TVs τείνουν να αναφέρουν το 4Κ ως μη υποστηριζόμενο).</string>
     <string name="okhttp_desc">Αυτή η στοίβα δικτύου είναι η πιο αργή αλλά, παρέχει σταθερότητα.</string>
     <string name="select_channel_section">Άνοιγμα σχετικού τμήματος όταν η εφαρμογή ανοίγει από τα Κανάλια ATV</string>
-    <string name="enable_voice_search_desc">Η επίσημη εφαρμογή θα αντικατασταθεί από τη λεγόμενη γέφυρα. Μια γέφυρα βοηθάει στη μεταφορά καθολικών αποτελεσμάτων αναζήτησης στην εφαρμογή μας.</string>
     <string name="enable_master_password">Ενεργοποίηση κύριου κωδικού πρόσβασης</string>
     <string name="enter_master_password">Εισαγάγετε τον κύριο κωδικό πρόσβασης</string>
     <string name="disable_stream_buffer">Απενεργοποίηση buffer στις ροές</string>
@@ -732,7 +730,6 @@
     <string name="player_time_stretching_desc">Διατηρεί τη φυσικότητα της φωνής όταν αλλάζετε την ταχύτητα. Ενδέχεται να μειώσει σημαντικά την απόδοση σε ορισμένες συσκευές.</string>
     <string name="queue_respects_playback_mode">Η ουρά ακολουθεί τη λειτουργία αναπαραγωγής</string>
     <string name="ignore_short_segments">Παράβλεψη σύντομων τμημάτων</string>
-    <string name="install_bridge">Εγκατάσταση γέφυρας ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Διόρθωση κενών Συνδρομών και Καναλιών</string>
     <string name="local_backup_not_supported">Η αυτόματη δημιουργία αντιγράφων ασφαλείας σε Android TV 11+ δεν υποστηρίζεται λόγω περιορισμών του συστήματος. Χρησιμοποιήστε το GDrive.</string>
     <string name="rounded_card_corners">Στρογγυλεμένες γωνίες καρτών</string>

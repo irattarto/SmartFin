@@ -152,7 +152,7 @@ public class WebProxyDialog {
                 @Override
                 public void onResponse(@NonNull Call call, @NonNull Response response) {
                     try (Response ignored = response) {
-                        String protocol = response.protocol().toString().toUpperCase();
+                        String protocol = response.protocol().toString().toUpperCase(java.util.Locale.ROOT);
                         int code = response.code();
                         String status = response.message();
                         mProxyTestHandler.post(() -> appendStatusMessage(R.string.proxy_test_status,

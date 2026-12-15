@@ -267,7 +267,6 @@
     <string name="news_row_name">Berita</string>
     <string name="breaking_news_row_name">Berita terkini</string>
     <string name="covid_news_row_name">Berita COVID-19</string>
-    <string name="enable_voice_search">Dayakan carian global (sokongan perisian tegar diperlukan)</string>
     <string name="subscribe_unsubscribe_from_channel">Langgan/Nyah langgan daripada saluran</string>
     <string name="app_backup_restore">Sandaran/Pulihkan</string>
     <string name="app_backup">Sandarkan data aplikasi</string>
@@ -578,7 +577,6 @@
     <string name="unlock_all_formats_desc">Pada sesetengah peranti perisian tegar melaporkan secara salah sesetengah format sebagai tidak disokong, walaupun disokong.\n(cth. TV pintar 1080p cenderung melaporkan 4k sebagai tidak disokong).</string>
     <string name="okhttp_desc">Enjin rangkaian ini adalah yang paling perlahan tetapi mempunyai kestabilan yang baik.</string>
     <string name="select_channel_section">Buka bahagian yang sepadan apabila aplikasi dilancarkan daripada Saluran ATV</string>
-    <string name="enable_voice_search_desc">Aplikasi rasmi akan digantikan dengan apa yang dipanggil \"jambatan\". Jambatan membantu memindahkan permintaan carian global ke aplikasi kami.</string>
     <string name="enable_master_password">Dayakan kata laluan induk</string>
     <string name="enter_master_password">Masukkan kata laluan induk</string>
     <string name="disable_stream_buffer">Lumpuhkan penimbal pada strim</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">Mengekalkan suara semula jadi semasa menukar kelajuan. Boleh mengurangkan prestasi dengan ketara pada sesetengah peranti.</string>
     <string name="queue_respects_playback_mode">Baris gilir mematuhi mod main semula</string>
     <string name="ignore_short_segments">Abaikan segmen pendek</string>
-    <string name="install_bridge">Pasang jambatan ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Betulkan Langganan dan Saluran yang kosong</string>
     <string name="local_backup_not_supported">Sandaran auto pada Android TV 11+ tidak disokong kerana sekatan sistem. Guna GDrive sebaliknya.</string>
     <string name="rounded_card_corners">Sudut kad bulat</string>

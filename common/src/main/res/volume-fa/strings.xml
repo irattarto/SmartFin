@@ -235,7 +235,6 @@
     <string name="popular_uploads_row_name">ویدیوهای محبوب</string>
     <string name="breaking_news_row_name">اخبار فوری</string>
     <string name="covid_news_row_name">اخبار کووید-۱۹</string>
-    <string name="enable_voice_search">فعال‌سازی جستجوی صوتی (نیاز به پشتیبانی نرم‌افزاری دارد)</string>
     <string name="subscribe_unsubscribe_from_channel">اشتراک/لغو اشتراک از کانال</string>
     <string name="app_backup_restore">پشتیبان‌گیری/بازیابی</string>
     <string name="app_backup">پشتیبان‌گیری از داده‌ها</string>
@@ -530,7 +529,6 @@
     <string name="select_channel_section">باز کردن بخش مربوطه هنگام راه‌اندازی برنامه از کانال‌های ATV</string>
     <string name="live_stream_fix_4k_desc">هشدار، این اصلاح بازپخش پخش زنده را غیرفعال می‌کند. عملکرد پخش زنده را به شدت بهبود می‌بخشد. حداکثر رزولوشن 4K است.</string>
     <string name="live_stream_fix_4k">رفع پخش زنده (4K)</string>
-    <string name="enable_voice_search_desc">برنامه رسمی با چیزی به نام \"پل\" جایگزین می‌شود. پل به انتقال درخواست‌های جستجوی جهانی به برنامه ما کمک می‌کند.</string>
     <string name="not_recommend_channel">پیشنهاد نکردن این کانال</string>
     <string name="you_wont_see_this_channel">این کانال را در پیشنهادات نخواهید دید</string>
     <string name="enable_master_password">فعال‌سازی رمز عبور اصلی</string>

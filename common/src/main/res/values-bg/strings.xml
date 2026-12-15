@@ -252,7 +252,6 @@
     <string name="popular_uploads_row_name">Популярни качвания</string>
     <string name="breaking_news_row_name">Извънредни новини</string>
     <string name="covid_news_row_name">COVID-19 новини</string>
-    <string name="enable_voice_search">Активиране на глобалното търсене (необходима е поддръжка на фърмуера)</string>
     <string name="subscribe_unsubscribe_from_channel">Абониране/отписване от канала</string>
     <string name="app_backup_restore">Архивиране/възстановяване</string>
     <string name="app_backup">Архивиране на данни</string>
@@ -545,7 +544,6 @@
     <string name="unlock_all_formats_desc">При някои устройства фърмуерът некоректно съобщава за някои формати като неподдържани, дори и да са такива.\n(напр. 1080p смарт телевизорите обикновено съобщават, че 4k не се поддържа).</string>
     <string name="okhttp_desc">Този мрежов стек е най-бавният, но има добра стабилност.</string>
     <string name="select_channel_section">Отваряне на съответния раздел при стартиране на приложението от ATV Channels</string>
-    <string name="enable_voice_search_desc">Официалното приложение ще бъде заменено с т.нар. мост. Мостът помага да се прехвърлят глобалните заявки за търсене към нашето приложение.</string>
     <string name="enable_master_password">Активиране на главната парола</string>
     <string name="enter_master_password">Въведи главната парола</string>
     <string name="disable_stream_buffer">Деактивиране на буфера на потоците</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">Запазва естествен глас при промяна на скоростта. Може значително да намали производителността на някои устройства.</string>
     <string name="queue_respects_playback_mode">Опашката спазва режима на възпроизвеждане</string>
     <string name="ignore_short_segments">Игнориране на къси сегменти</string>
-    <string name="install_bridge">Инсталиране на ATV/Amazon bridge</string>
     <string name="fix_empty_subs_and_channels">Поправка на празни Абонаменти и Канали</string>
     <string name="local_backup_not_supported">Автоматичното резервно копие на Android TV 11+ не се поддържа поради системни ограничения. Използвайте GDrive.</string>
     <string name="rounded_card_corners">Закръглени ъгли на картите</string>

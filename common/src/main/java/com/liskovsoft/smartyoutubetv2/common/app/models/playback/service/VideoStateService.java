@@ -87,8 +87,23 @@ public class VideoStateService implements ProfileChangeListener {
     }
 
     public void save(State state) {
+        save(state, true);
+    }
+
+    /**
+     * @param showOnHomeScreen SmartFin: false for private playback (incognito, history disabled): the video is kept out of the
+     *                         "Continue watching" row, and an entry it already had there is removed
+     */
+    public void save(State state, boolean showOnHomeScreen) {
         mStates.add(state);
         persistState();
+
+        if (!showOnHomeScreen) {
+            if (state != null && state.video != null) {
+                WatchNextHelper.remove(mContext, state.video.videoId);
+            }
+            return;
+        }
 
         // SmartFin: Android TV home screen "Continue watching" row (Android 8+, follows the channels setting)
         if (state != null && state.video != null && !state.video.isLive) { // no progress for live streams

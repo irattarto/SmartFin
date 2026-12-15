@@ -265,7 +265,6 @@
     <string name="news_row_name">Noticias</string>
     <string name="breaking_news_row_name">Últimas notícias</string>
     <string name="covid_news_row_name">Notícias sobre o COVID-19</string>
-    <string name="enable_voice_search">Ativar pesquisa global (é necessário suporte de firmware)</string>
     <string name="subscribe_unsubscribe_from_channel">Inscrever-se/Cancelar inscrição do canal</string>
     <string name="app_backup_restore">Salvar/Restaurar cópia de segurança</string>
     <string name="app_backup">Salvar cópia das configurações</string>
@@ -575,7 +574,6 @@
     <string name="unlock_all_formats_desc">Em alguns dispositivos o firmware apresenta incorretamente alguns formatos como não suportados, mesmo que eles sejam.\n (ex. Smart TVs 1080p costumam reportar o 4K como não suportado).</string>
     <string name="okhttp_desc">Essa rota de rede é a mais lenta, porém possui boa estabilidade.</string>
     <string name="select_channel_section">Abrir a seção correspondente quando o aplicativo for iniciado por canais da Android TV</string>
-    <string name="enable_voice_search_desc">O aplicativo oficial será substituído por uma ponte. Uma ponte ajuda a transferir resultados de pesquisas globais ao nosso aplicativo.</string>
     <string name="enable_master_password">Habilitar senha mestra</string>
     <string name="enter_master_password">Digite a senha mestra</string>
     <string name="disable_stream_buffer">Desabilitar buffer nas transmissões ao vivo</string>
@@ -732,7 +730,6 @@
     <string name="comments_disabled">Comentários estão desabilitados para este video</string>
     <string name="rounded_card_corners">Cantos arredondados do cartão</string>
     <string name="fix_empty_subs_and_channels">Corrigir inscrições e canais vazios </string>
-    <string name="install_bridge">Instale Bridge ATV/Amazon</string>
     <string name="queue_respects_playback_mode">A fila respeitará o modo de reprodução </string>
     <string name="ignore_short_segments">Ignorar segmentos curtos</string>
     <string name="player_time_stretching">Alongamento do tempo do áudio</string>

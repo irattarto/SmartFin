@@ -5,6 +5,7 @@ import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import com.liskovsoft.mediaserviceinterfaces.RemoteControlService;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
@@ -31,6 +32,7 @@ import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
+import java.net.SocketTimeoutException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -65,6 +67,8 @@ public class DialServer {
     private static final int MAX_BODY_SIZE = 16 * 1024;
     private static final long PAIRING_INTERVAL_MS = 10_000;
     private static final long REQUEST_DEADLINE_MS = 15_000;
+    private static final long RETRY_MS = 10_000;
+    private static final long NETWORK_CHECK_MS = 30_000;
     private static final int MAX_LINE_LENGTH = 8 * 1024;
     private static final int MAX_HEADERS = 64;
     private static DialServer sInstance;
@@ -77,7 +81,9 @@ public class DialServer {
     private final Map<String, Long> mLastPairingMs = new HashMap<>(); // SmartFin: per-device pairing throttle
     private final Runnable mOnLaunch;
     private WifiManager.MulticastLock mMulticastLock;
-    private MulticastSocket mSsdpSocket;
+    private Thread mHttpThread;
+    private Thread mSsdpThread;
+    private volatile MulticastSocket mSsdpSocket;
     private volatile ServerSocket mHttpSocket; // SmartFin: written by the HTTP thread, closed by stop()
     private volatile boolean mRunning;
     private volatile boolean mAppRunning;
@@ -114,18 +120,20 @@ public class DialServer {
             mMulticastLock.acquire();
         }
 
-        Thread httpThread = new Thread(this::runHttp, "DialHttp");
-        httpThread.setDaemon(true);
-        httpThread.start();
+        mHttpThread = new Thread(this::runHttp, "DialHttp");
+        mHttpThread.setDaemon(true);
+        mHttpThread.start();
 
-        Thread ssdpThread = new Thread(this::runSsdp, "DialSsdp");
-        ssdpThread.setDaemon(true);
-        ssdpThread.start();
+        mSsdpThread = new Thread(this::runSsdp, "DialSsdp");
+        mSsdpThread.setDaemon(true);
+        mSsdpThread.start();
     }
 
     private void stop() {
         mRunning = false;
         mClientPool.shutdownNow();
+        mHttpThread.interrupt(); // SmartFin: may be waiting for the next try
+        mSsdpThread.interrupt();
         closeQuietly(mSsdpSocket);
         if (mHttpSocket != null) {
             try {
@@ -140,34 +148,84 @@ public class DialServer {
 
     // SSDP
 
+    /**
+     * SmartFin: the server used to give up after the first network error (e.g. Wi-Fi isn't connected yet after boot), and phones
+     * couldn't find the TV until a restart. Now both loops open their socket again.
+     */
     private void runSsdp() {
-        try {
-            mSsdpSocket = new MulticastSocket(null);
-            mSsdpSocket.setReuseAddress(true);
-            mSsdpSocket.bind(new InetSocketAddress(SSDP_PORT));
-            mSsdpSocket.joinGroup(InetAddress.getByName(SSDP_ADDRESS));
-            Log.d(TAG, "SSDP listening");
+        while (mRunning) {
+            String ip = getLocalIp();
 
-            byte[] buffer = new byte[2048];
-            while (mRunning) {
-                DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
-                mSsdpSocket.receive(packet);
-                String request = new String(packet.getData(), 0, packet.getLength(), "UTF-8");
-                if (!request.startsWith("M-SEARCH")) {
-                    continue;
+            if (ip != null) {
+                try {
+                    listenSsdp(ip);
+                } catch (IOException e) {
+                    if (mRunning) {
+                        Log.e(TAG, "SSDP error: %s", e.getMessage());
+                    }
+                } finally {
+                    closeQuietly(mSsdpSocket);
                 }
-                String st = getHeader(request, "ST");
-                if (!DIAL_ST.equals(st) && !"ssdp:all".equals(st)) {
-                    continue;
+            }
+
+            sleepBeforeRetry();
+        }
+    }
+
+    /**
+     * Returns when the address of the TV has changed: the multicast group should be joined again on the new network
+     */
+    private void listenSsdp(String ip) throws IOException {
+        MulticastSocket socket = new MulticastSocket(null);
+        mSsdpSocket = socket;
+        socket.setReuseAddress(true);
+        socket.bind(new InetSocketAddress(SSDP_PORT));
+        socket.setSoTimeout((int) NETWORK_CHECK_MS);
+        InetAddress group = InetAddress.getByName(SSDP_ADDRESS);
+        NetworkInterface networkInterface = NetworkInterface.getByInetAddress(InetAddress.getByName(ip));
+        if (networkInterface != null) {
+            socket.joinGroup(new InetSocketAddress(group, SSDP_PORT), networkInterface);
+        } else {
+            socket.joinGroup(group);
+        }
+        Log.d(TAG, "SSDP listening");
+
+        byte[] buffer = new byte[2048];
+        long checkedMs = SystemClock.elapsedRealtime();
+        while (mRunning) {
+            if (SystemClock.elapsedRealtime() - checkedMs >= NETWORK_CHECK_MS) {
+                checkedMs = SystemClock.elapsedRealtime();
+                if (!ip.equals(getLocalIp())) {
+                    Log.d(TAG, "Network changed");
+                    return;
                 }
-                answerSearch(packet.getAddress(), packet.getPort());
             }
-        } catch (IOException e) {
-            if (mRunning) {
-                Log.e(TAG, "SSDP error: %s", e.getMessage());
+
+            DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
+            try {
+                socket.receive(packet);
+            } catch (SocketTimeoutException e) {
+                continue; // time to check the network
             }
-        } finally {
-            closeQuietly(mSsdpSocket);
+            String request = new String(packet.getData(), 0, packet.getLength(), "UTF-8");
+            if (!request.startsWith("M-SEARCH")) {
+                continue;
+            }
+            String st = getHeader(request, "ST");
+            if (!DIAL_ST.equals(st) && !"ssdp:all".equals(st)) {
+                continue;
+            }
+            answerSearch(packet.getAddress(), packet.getPort());
+        }
+    }
+
+    private void sleepBeforeRetry() {
+        if (mRunning) {
+            try {
+                Thread.sleep(RETRY_MS);
+            } catch (InterruptedException e) {
+                // stop() was called, see mRunning
+            }
         }
     }
 
@@ -180,7 +238,7 @@ public class DialServer {
                 "CACHE-CONTROL: max-age=1800\r\n" +
                 "EXT:\r\n" +
                 "LOCATION: http://" + ip + ":" + HTTP_PORT + "/dd.xml\r\n" +
-                "SERVER: Linux/" + Build.VERSION.RELEASE + " UPnP/1.0 SmartTube/1.0\r\n" +
+                "SERVER: Linux/" + Build.VERSION.RELEASE + " UPnP/1.0 SmartFin/1.0\r\n" +
                 "ST: " + DIAL_ST + "\r\n" +
                 "USN: uuid:" + mUdn + "::" + DIAL_ST + "\r\n" +
                 "BOOTID.UPNP.ORG: 1\r\n" +
@@ -196,32 +254,35 @@ public class DialServer {
     // HTTP
 
     private void runHttp() {
-        try {
-            mHttpSocket = new ServerSocket();
-            mHttpSocket.setReuseAddress(true);
-            mHttpSocket.bind(new InetSocketAddress(HTTP_PORT));
-            if (!mRunning) {
-                // SmartFin: stop() ran before the socket existed - close it so port 8090 is not leaked
-                mHttpSocket.close();
-                return;
-            }
-            Log.d(TAG, "HTTP listening on %s", HTTP_PORT);
-            while (mRunning) {
-                Socket client = mHttpSocket.accept();
-                try {
-                    // SmartFin: bounded pool instead of one thread per connection (a LAN flood could exhaust the app)
-                    mClientPool.execute(() -> handle(client));
-                } catch (RejectedExecutionException e) {
-                    Log.e(TAG, "Too many DIAL connections, dropping one");
-                    try {
-                        client.close();
-                    } catch (IOException ignored) {
-                    }
+        while (mRunning) {
+            try (ServerSocket serverSocket = new ServerSocket()) {
+                mHttpSocket = serverSocket;
+                serverSocket.setReuseAddress(true);
+                serverSocket.bind(new InetSocketAddress(HTTP_PORT));
+                Log.d(TAG, "HTTP listening on %s", HTTP_PORT);
+                // SmartFin: if stop() ran before the socket existed, mRunning is false and the socket is closed on exit
+                while (mRunning) {
+                    accept(serverSocket.accept());
+                }
+            } catch (IOException e) {
+                if (mRunning) {
+                    Log.e(TAG, "HTTP error: %s", e.getMessage());
                 }
             }
-        } catch (IOException e) {
-            if (mRunning) {
-                Log.e(TAG, "HTTP error: %s", e.getMessage());
+
+            sleepBeforeRetry();
+        }
+    }
+
+    private void accept(Socket client) {
+        try {
+            // SmartFin: bounded pool instead of one thread per connection (a LAN flood could exhaust the app)
+            mClientPool.execute(() -> handle(client));
+        } catch (RejectedExecutionException e) {
+            Log.e(TAG, "Too many DIAL connections, dropping one");
+            try {
+                client.close();
+            } catch (IOException ignored) {
             }
         }
     }
@@ -282,6 +343,9 @@ public class DialServer {
                 char[] chars = new char[contentLength];
                 int read = 0;
                 while (read < contentLength) {
+                    if (System.currentTimeMillis() > deadline) { // SmartFin: the body counts too
+                        throw new IOException("DIAL request too slow");
+                    }
                     int count = reader.read(chars, read, contentLength - read);
                     if (count < 0) {
                         break;
@@ -329,10 +393,11 @@ public class DialServer {
             return;
         }
 
-        // SmartFin: trusted devices. A known phone pairs right away (also when SmartFin is in the background).
+        // SmartFin: trusted devices. A known phone pairs right away (also when SmartFin is in the background). Its address isn't
+        // proof enough: RemoteController checks the id of the phone when it joins, see DialTrustStore.
         // A new phone needs approval in a dialog, which is only possible while SmartFin is on screen.
         if (RemoteControlData.instance(mContext).isDialTrustedHost(clientHost)) {
-            registerPairing(pairingCode);
+            registerPairing(pairingCode, clientHost);
             return;
         }
 
@@ -357,12 +422,12 @@ public class DialServer {
         List<OptionItem> options = new ArrayList<>();
         options.add(UiOptionItem.from(activity.getString(R.string.dial_allow_once), option -> {
             dialog.goBack();
-            registerPairing(pairingCode);
+            registerPairing(pairingCode, clientHost);
         }));
         options.add(UiOptionItem.from(activity.getString(R.string.dial_always_allow), option -> {
             dialog.goBack();
             RemoteControlData.instance(mContext).addDialTrustedHost(clientHost);
-            registerPairing(pairingCode);
+            registerPairing(pairingCode, clientHost);
         }));
         options.add(UiOptionItem.from(activity.getString(R.string.dial_deny), option -> {
             dialog.goBack();
@@ -373,8 +438,9 @@ public class DialServer {
         dialog.showDialog(title);
     }
 
-    private void registerPairing(String pairingCode) {
+    private void registerPairing(String pairingCode, String clientHost) {
         Thread thread = new Thread(() -> {
+            RemoteControlData.instance(mContext).onDialPairing(clientHost);
             if (mRemoteControlService.registerPairingCode(pairingCode)) {
                 // SmartFin: make every pairing visible on the TV
                 new Handler(Looper.getMainLooper()).post(() ->
@@ -473,7 +539,7 @@ public class DialServer {
                 "  <device>\n" +
                 "    <deviceType>urn:dial-multiscreen-org:device:dial:1</deviceType>\n" +
                 "    <friendlyName>" + escapeXml(mFriendlyName) + "</friendlyName>\n" +
-                "    <manufacturer>SmartTube</manufacturer>\n" +
+                "    <manufacturer>SmartFin</manufacturer>\n" +
                 "    <modelName>" + escapeXml(Build.MODEL) + "</modelName>\n" +
                 "    <UDN>uuid:" + mUdn + "</UDN>\n" +
                 "  </device>\n" +

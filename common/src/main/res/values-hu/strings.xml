@@ -245,7 +245,6 @@
     <string name="popular_uploads_row_name">Népszerű feltöltések</string>
     <string name="breaking_news_row_name">Friss hírek</string>
     <string name="covid_news_row_name">COVID-19 hírek</string>
-    <string name="enable_voice_search">Hangalapú keresés engedélyezése (firmware támogatás szükséges)</string>
     <string name="subscribe_unsubscribe_from_channel">Feliratkozás/Leiratkozás a csatornáról</string>
     <string name="app_backup_restore">Biztonsági mentés</string>
     <string name="app_backup">Adatok biztonsági mentése</string>
@@ -529,7 +528,6 @@
     <string name="unlock_all_formats_desc">Egyes eszközökön a firmware tévesen azt jelenti, hogy bizonyos formátumok nem támogatottak, még akkor is, ha támogatottak.\n (pl. az 1080p okostévék általában nem támogatottként jelzik a 4k-t).</string>
     <string name="okhttp_desc">Stabil, de lassú hálózati verem.</string>
     <string name="select_channel_section">A megfelelő kategória megnyitása, ha az alkalmazást az Android TV csatornákon keresztül indítjuk el.</string>
-    <string name="enable_voice_search_desc">A hivatalos alkalmazást egy úgynevezett híd váltja fel. A híd segít a globális keresési kérelmek átvitelében az alkalmazásunkba.</string>
     <string name="enable_master_password">Mester jelszó engedélyezése</string>
     <string name="enter_master_password">Adja meg a Mester jelszót</string>
     <string name="disable_stream_buffer">Puffer letiltása az adatfolyamokon</string>
@@ -730,7 +728,6 @@
     <string name="fix_empty_subs_and_channels">Az üres feliratkozások és csatornák javítása</string>
     <string name="local_backup_not_supported">Az automatikus biztonsági mentés az Android TV 11+ rendszeren a rendszerkorlátozások miatt nem támogatott. Használja helyette a GDRive-ot.</string>
     <string name="rounded_card_corners">Lekerekített kártya sarkok</string>
-    <string name="install_bridge">ATV/Amazon híd telepítése</string>
     <string name="prefer_google_dns">Google DNS-t előnyben részesítése</string>
     <string name="player_quick_shorts_skip_alt">Rövid klip lapozás fel/le gomb</string>
     <string name="player_quick_skip_videos_alt">A normál videók kihagyása a fel/le gombokkal</string>

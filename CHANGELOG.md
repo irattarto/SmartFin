@@ -1,6 +1,6 @@
 # SmartFin changelog
 
-SmartFin is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) 32.80 (with the playback fixes of 32.81), adapted for Android TV boxes, Android TVs and projectors controlled with a remote. It requires Android 7.0 or newer.
+SmartFin is a fork of [SmartTube](https://github.com/yuliskov/SmartTube) 32.80 (with the playback fixes up to 32.97), adapted for Android TV boxes, Android TVs and projectors controlled with a remote. It requires Android 7.0 or newer.
 
 This page lists what SmartFin changed and fixed compared to the original SmartTube. The project history was condensed into a single commit, so this file is the record of the changes.
 
@@ -38,7 +38,7 @@ This page lists what SmartFin changed and fixed compared to the original SmartTu
 - QR code screens can be closed with OK or Back.
 
 ### Casting from a phone (DIAL, off by default)
-- **Trusted devices:** a new phone has to be approved once on the TV (*Allow once / Always allow / Deny*). Remove them in Settings > Remote control > "Forget trusted casting phones".
+- **Trusted devices:** a new phone has to be approved once on the TV (*Allow once / Always allow / Deny*). After that it's recognised by its YouTube device ID, until it isn't used for 30 days. Remove them in Settings > Remote control > "Forget trusted casting phones".
 - Web pages can't pair, and requests are size-, time- and rate-limited.
 
 ### Security
@@ -47,7 +47,7 @@ This page lists what SmartFin changed and fixed compared to the original SmartTu
 - Updates come only from SmartFin's own releases, over https. They must be signed with the same key and match the SHA-256 checksum in the update manifest.
 - Links from other apps can't bypass the account password, switch accounts, or inject script. Video ids are validated.
 - Backup restore only brings back settings, and asks for confirmation when another app sends a backup file.
-- Libraries with known vulnerabilities were updated: OkHttp 4.12, Retrofit 2.11, Gson 2.11, json-path 2.9, protobuf 3.25.5, Cronet 500 (Chromium 155), dnsjava 3.6.5. Vulnerable commons-io classes were removed.
+- Libraries with known vulnerabilities were updated: OkHttp 4.12, Retrofit 2.11, Gson 2.11, json-path 2.9, protobuf 3.25.5, Cronet 500 (Chromium 155), dnsjava 3.7, Glide 4.16 with libwebp 1.3.2, json-smart 2.5.2. Vulnerable commons-io classes were removed.
 - Proxy passwords are hidden in logs; SOCKS5 proxies with a password work.
 
 ### Under the hood
@@ -56,6 +56,38 @@ This page lists what SmartFin changed and fixed compared to the original SmartTu
 - The package name is `org.smartfin.stable`, so SmartFin installs next to SmartTube.
 
 ## Releases
+
+### 1.2.0
+
+**Playback**
+- Playback fixes from SmartTube 32.83–32.97: the reworked proof of origin (PoToken), steadier SABR streaming, also for live streams, faster start and automatic recovery from more errors.
+- A video no longer restarts from the beginning when it stalls in its last seconds.
+- One failed download of YouTube's player script no longer breaks playback until the app is restarted.
+- **TVs set to Turkish:** playback could fail, because the Turkish language writes the capital of "i" as "İ", so "ios" didn't become "IOS" and the player didn't recognise its own settings. SmartFin now handles such internal names the same way in every language. SmartTube fixed part of this; SmartFin also fixes the line in the player itself.
+- YouTube's player script runs in Android's isolated JavaScript sandbox on devices that support it (Android 8+ with a current WebView). Other devices use the built-in engine as before, and so does a video the sandbox can't handle. Two short, fixed snippets of the player still run in the built-in engine.
+
+**Privacy and data**
+- Incognito videos, and videos watched with the history turned off, no longer appear in the Android TV "Continue watching" row.
+- "Disable search history" only hides the history in the app. It also deleted the search history of the whole Google account, without asking.
+- The web proxy is applied when the app's process starts. Background services and the account restore could connect without it.
+- Adding a local playlist to the Playlists section no longer erases its videos.
+- A damaged backup file no longer deletes the backup you already have. Very large files are refused.
+- "Install ATV/Amazon bridge" was removed. It downloaded a SmartTube app that couldn't open SmartFin.
+- The tokens SmartTube now keeps between starts stay in the app's private storage, and out of backups.
+
+**Casting from a phone**
+- **Trusted phones are recognised by their YouTube device ID,** not only by their network address. A different device that gets the same address has to be approved on the TV. Trust ends after 30 days without use.
+- Casting recovers by itself when the network wasn't ready at startup or has changed.
+- The time limit covers the whole request, so a slow client can't block casting.
+
+**Updates and security**
+- App updates work on slow connections. Before, a download that took longer than a minute failed. If your TV is affected, install this version by hand once.
+- The image decoder was updated (libwebp 1.3.2, CVE-2023-4863), as were json-smart (CVE-2024-57699) and Guava.
+- Other updates: Glide 4.16, Conscrypt 2.10, dnsjava 3.7.1, Gradle 9.9.4 and others. Build downloads are checked against known checksums.
+
+**Project**
+- Feedback goes to SmartFin's GitHub Issues. The donation entry says that it supports the developer of SmartTube.
+- New backups go to the `SmartFinBackup` folder. Older backup files can still be imported.
 
 ### 1.1.0
 - **SponsorBlock is back, privately:** off by default; only a 4-character hash prefix of the video ID is sent, never the ID; read-only, no user ID. Choose your own server or mirror and test it in the SponsorBlock settings.

@@ -9,6 +9,9 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 public class ZipHelper2 {
+    private static final long MAX_UNPACKED_BYTES = 256L * 1024 * 1024;
+    private static final int MAX_ENTRIES = 10_000;
+
     public static void zipDirectory(File sourceDir, File zipFile) {
         try {
             ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(zipFile));
@@ -36,14 +39,23 @@ public class ZipHelper2 {
         }
     }
 
-    public static void unzip(File zipFile, File targetRoot) {
-        try {
-            ZipInputStream zis = new ZipInputStream(new FileInputStream(zipFile));
+    /**
+     * SmartFin: throws on a damaged or too big archive (errors were hidden before)
+     */
+    public static void unzip(File zipFile, File targetRoot) throws IOException {
+        long totalSize = 0;
+        int entries = 0;
+
+        try (ZipInputStream zis = new ZipInputStream(new FileInputStream(zipFile))) {
             String canonicalRoot = targetRoot.getCanonicalPath() + File.separator;
             ZipEntry entry;
             byte[] buffer = new byte[8192];
 
             while ((entry = zis.getNextEntry()) != null) {
+                if (++entries > MAX_ENTRIES) {
+                    throw new IOException("Too many files in the archive");
+                }
+
                 File out = new File(targetRoot, entry.getName());
 
                 String canonicalOut = out.getCanonicalPath();
@@ -57,15 +69,26 @@ public class ZipHelper2 {
                     out.mkdirs();
                 } else {
                     out.getParentFile().mkdirs();
-                    FileOutputStream fos = new FileOutputStream(out);
-                    int len;
-                    while ((len = zis.read(buffer)) > 0) fos.write(buffer, 0, len);
-                    fos.close();
+                    try (FileOutputStream fos = new FileOutputStream(out)) {
+                        int len;
+                        while ((len = zis.read(buffer)) > 0) {
+                            totalSize += len;
+                            if (totalSize > MAX_UNPACKED_BYTES) {
+                                throw new IOException("The archive is too big");
+                            }
+                            fos.write(buffer, 0, len);
+                        }
+                    }
                 }
                 zis.closeEntry();
             }
-            zis.close();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (IllegalArgumentException e) { // malformed entry name
+            throw new IOException("Malformed archive", e);
+        }
+
+        if (entries == 0) {
+            throw new IOException("Not a zip archive");
+        }
     }
 
     public static boolean hasRootDir(File zipFile, String rootDir) {

@@ -17,6 +17,7 @@ import java.lang.reflect.Method;
 import java.net.Authenticator;
 import com.liskovsoft.sharedutils.okhttp.ProxyAuthenticator;
 import java.net.URISyntaxException;
+import java.util.Locale;
 
 
 /**
@@ -68,7 +69,7 @@ public class ProxyManager {
             if (proxyAddr.getUsername() != null && proxyAddr.getPassword() != null) {
                 usernameAndPasswd = proxyAddr.getUsername() + ":" + proxyAddr.getPassword() + "@";
             }
-            return mProxy.type().name().toLowerCase() + "://" + usernameAndPasswd + proxyAddr.getHostString()
+            return mProxy.type().name().toLowerCase(java.util.Locale.ROOT) + "://" + usernameAndPasswd + proxyAddr.getHostString()
                     + ":" + proxyAddr.getPort();
         }
     }
@@ -146,7 +147,7 @@ public class ProxyManager {
             }
             else {
                 PasswdURI proxyURI = new PasswdURI(proxyUriString);
-                mProxy = new Proxy(Proxy.Type.valueOf(proxyURI.getScheme().toUpperCase()),
+                mProxy = new Proxy(Proxy.Type.valueOf(proxyURI.getScheme().toUpperCase(Locale.ROOT)),
                         PasswdInetSocketAddress.createUnresolved(proxyURI.getHost(), proxyURI.getPort(), proxyURI.getUsername(), proxyURI.getPassword()));
             }
 

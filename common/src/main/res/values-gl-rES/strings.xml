@@ -258,7 +258,6 @@
     <string name="news_row_name">Noticias</string>
     <string name="breaking_news_row_name">Noticias de última hora</string>
     <string name="covid_news_row_name">Noticias sobre a covid-19</string>
-    <string name="enable_voice_search">Activar a busca global (necesita soporte de firmware)</string>
     <string name="subscribe_unsubscribe_from_channel">Subscribirse/Cancelar a subscrición da canle</string>
     <string name="app_backup_restore">Copia de seguranza/Restauración</string>
     <string name="app_backup">Copia de seguranza dos datos da aplicación</string>
@@ -561,7 +560,6 @@
     <string name="unlock_all_formats_desc">Nalgúns dispositivos, o firmware indica incorrectamente que algúns formatos non son compatibles, aínda que o sexan.\n(por exemplo, os televisores intelixentes de 1080p adoitan indicar que 4k non son compatibles).</string>
     <string name="okhttp_desc">Este motor de rede é o máis lento pero ten unha boa estabilidade.</string>
     <string name="select_channel_section">Abre a sección correspondente cando se lance a aplicación desde as canles ATV</string>
-    <string name="enable_voice_search_desc">A aplicación oficial será substituída pola chamada \"ponte\". Unha ponte axuda a transferir solicitudes de busca globais á nosa aplicación.</string>
     <string name="enable_master_password">Activa o contrasinal mestre</string>
     <string name="enter_master_password">Introduza o contrasinal mestre</string>
     <string name="disable_stream_buffer">Desactiva o búfer nas emisións</string>
@@ -736,7 +734,6 @@
     <string name="player_time_stretching_desc">Mantén a voz natural ao trocar a velocidade. Pode reducir significativamente o rendemento nalgúns dispositivos.</string>
     <string name="queue_respects_playback_mode">A cola respecta o modo de reprodución</string>
     <string name="ignore_short_segments">Ignorar segmentos curtos</string>
-    <string name="install_bridge">Instalar ponte ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Corrixir Subscricións e Canles baleiras</string>
     <string name="local_backup_not_supported">A copia de seguranza automática en Android TV 11+ non é compatible debido ás restricións do sistema. Usa GDrive no seu lugar.</string>
     <string name="rounded_card_corners">Cantos redondeados nas miniaturas</string>

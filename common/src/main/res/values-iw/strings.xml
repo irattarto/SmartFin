@@ -269,7 +269,6 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="news_row_name">חדשות</string>
     <string name="breaking_news_row_name">מבזק חדשות</string>
     <string name="covid_news_row_name">חדשות קוביד-19</string>
-    <string name="enable_voice_search">הפעלת חיפוש גלובלי (דרושה תמיכת קושחה)</string>
     <string name="subscribe_unsubscribe_from_channel">הרשמה/ביטול הרשמה מהערוץ</string>
     <string name="app_backup_restore">גיבוי/שחזור</string>
     <string name="app_backup">גיבוי נתוני יישום</string>
@@ -579,7 +578,6 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="unlock_all_formats_desc">במכשירים מסוימים הקושחה מדווחת באופן שגוי על פורמטים מסוימים כלא נתמכים, גם אם הם כן.\n(למשל טלוויזיות 1080p חכמות נוטות לדווח על 4K כלא נתמך).</string>
     <string name="okhttp_desc">מנוע רשת זה הוא האיטי ביותר אך בעל יציבות טובה.</string>
     <string name="select_channel_section">פתיחת המדור המתאים כאשר היישום שוגר מערוצי טלוויזיית אנדרואיד</string>
-    <string name="enable_voice_search_desc">היישום הרשמי יוחלף במה שנקרא \"גשר\". גשר עוזר להעביר בקשות חיפוש גלובליות ליישום שלנו.</string>
     <string name="enable_master_password">הפעלת סיסמה ראשית</string>
     <string name="enter_master_password">יש להזין את הסיסמה הראשית</string>
     <string name="disable_stream_buffer">השבתת חוצץ בשידורים</string>
@@ -737,7 +735,6 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="player_time_stretching_desc">אפשרות זו שומרת על קול טבעי כאשר משנים מהירות. תיתכן ירידה משמעותית בביצועים במכשירים מסוימים.</string>
     <string name="queue_respects_playback_mode">תור המכבד את מצב ההפעלה</string>
     <string name="ignore_short_segments">התעלמות ממקטעים קצרים</string>
-    <string name="install_bridge">התקנת מגשר טלוויזיית אנדרואיד/אמזון</string>
     <string name="fix_empty_subs_and_channels">תיקון מינויים וערוצים ריקים</string>
     <string name="local_backup_not_supported">גיבוי אוטומטי בטלוויזיית אנדרואיד 11+ אינו נתמך בשל הגבלות מערכת. יש להשתמש ב-GDrive במקום.</string>
     <string name="rounded_card_corners">פינות כרטיס מעוגלות</string>

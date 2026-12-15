@@ -24,7 +24,7 @@ project.ext {
     compileSdkVersion = project.properties.compileSdkVersion
     // dexmakerVersion = '2.21.0' // absent in mavenCentral
     dexmakerVersion = '2.28.3'
-    mockitoVersion = '2.25.0'
+    mockitoVersion = '5.25.0' // SmartFin: was 2.25.0, can't run on JDK 21+
     // MOD: use versions from sharedutils
     // robolectricVersion = '4.2'
     robolectricVersion = project.properties.robolectricVersion

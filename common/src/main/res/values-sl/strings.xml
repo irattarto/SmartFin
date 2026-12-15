@@ -221,7 +221,6 @@
     <string name="popular_uploads_row_name">Priljubljeni videoposnetki</string>
     <string name="breaking_news_row_name">Najnovejše novice</string>
     <string name="covid_news_row_name">COVID-19 novice</string>
-    <string name="enable_voice_search">Omogoči glasovno iskanje</string>
     <string name="subscribe_unsubscribe_from_channel">Naročite/odjavite se od kanala</string>
     <string name="app_backup_restore">Varnostno kopiranje/obnovitev</string>
     <string name="app_backup">Varnostno kopirani podatki</string>
@@ -578,7 +577,6 @@
     <string name="unlock_all_formats_desc">Na nekaterih napravah vdelana programska oprema napačno poroča, da nekatere oblike niso podprte, čeprav so.\n(npr. pametni televizorji 1080p pogosto poročajo, da 4K ni podprt).</string>
     <string name="okhttp_desc">Ta omrežni mehanizem je najpočasnejši, a ima dobro stabilnost.</string>
     <string name="select_channel_section">Odpri ustrezen razdelek, ko je aplikacija zagnana iz ATV Channels</string>
-    <string name="enable_voice_search_desc">Uradna aplikacija bo zamenjana s tako imenovanim »mostom«. Most pomaga prenašati globalne iskalne zahteve v našo aplikacijo.</string>
     <string name="enable_master_password">Omogoči glavno geslo</string>
     <string name="enter_master_password">Vnesite glavno geslo</string>
     <string name="disable_stream_buffer">Onemogoči medpomnilnik pri pretokih</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">Ohranja naraven glas ob spremembi hitrosti. Na nekaterih napravah lahko bistveno zmanjša zmogljivost.</string>
     <string name="queue_respects_playback_mode">Čakalna vrsta upošteva način predvajanja</string>
     <string name="ignore_short_segments">Prezri kratke odseke</string>
-    <string name="install_bridge">Namesti most ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Popravi prazne Naročnine in Kanale</string>
     <string name="local_backup_not_supported">Samodejna varnostna kopija na Android TV 11+ zaradi sistemskih omejitev ni podprta. Namesto tega uporabite GDrive.</string>
     <string name="rounded_card_corners">Zaobljeni vogali kartic</string>

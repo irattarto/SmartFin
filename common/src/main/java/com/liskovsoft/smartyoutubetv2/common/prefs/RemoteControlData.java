@@ -4,9 +4,9 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
-import com.liskovsoft.smartyoutubetv2.common.prefs.common.DataChangeBase;
-import java.util.ArrayList;
-import java.util.List;
+import com.liskovsoft.smartyoutubetv2.common.misc.DialTrustStore;
+import com.liskovsoft.smartyoutubetv2.common.prefs.common.DataChangeBase;
+
 import java.util.UUID;
 
 public class RemoteControlData extends DataChangeBase {
@@ -23,7 +23,7 @@ public class RemoteControlData extends DataChangeBase {
     private Video mLastVideo;
     private boolean mIsConnectedBefore;
     private boolean mIsDialEnabled;
-    private final List<String> mDialTrustedHosts = new ArrayList<>(); // SmartFin: phones allowed to cast without asking
+    private final DialTrustStore mDialTrust = new DialTrustStore(); // SmartFin: phones allowed to cast without asking
     private String mDialUdn;
 
     private RemoteControlData(Context context) {
@@ -92,26 +92,44 @@ public class RemoteControlData extends DataChangeBase {
     }
 
     /**
-     * SmartFin: casting (DIAL) phones the user chose to "Always allow", identified by their LAN address
+     * SmartFin: casting (DIAL) phones the user chose to "Always allow", see {@link DialTrustStore}
      */
     public boolean isDialTrustedHost(String host) {
-        return host != null && mDialTrustedHosts.contains(host);
+        return mDialTrust.isTrustedHost(host, System.currentTimeMillis());
     }
 
     public void addDialTrustedHost(String host) {
-        if (host != null && !mDialTrustedHosts.contains(host)) {
-            mDialTrustedHosts.add(host);
-            persistState();
+        mDialTrust.trustHost(host, System.currentTimeMillis());
+        persistState();
+    }
+
+    public void addDialTrustedPhone(String host, String deviceId) {
+        mDialTrust.trustPhone(host, deviceId, System.currentTimeMillis());
+        persistState();
+    }
+
+    public void onDialPairing(String host) {
+        mDialTrust.onPairing(host, System.currentTimeMillis());
+    }
+
+    /**
+     * @return address of the phone if it isn't the one that was trusted at this address, otherwise null
+     */
+    public String checkDialPhone(String deviceId) {
+        String host = mDialTrust.onPhoneJoined(deviceId, System.currentTimeMillis());
+        if (host == null) {
+            persistState(); // the id or the time of the last use may have changed
         }
+        return host;
     }
 
     public void clearDialTrustedHosts() {
-        mDialTrustedHosts.clear();
+        mDialTrust.clear();
         persistState();
     }
 
     public int getDialTrustedHostCount() {
-        return mDialTrustedHosts.size();
+        return mDialTrust.size();
     }
 
     public boolean isDialEnabled() {
@@ -160,14 +178,13 @@ public class RemoteControlData extends DataChangeBase {
         mIsConnectedBefore = Helpers.parseBoolean(split, 7, false);
         mIsDialEnabled = Helpers.parseBoolean(split, 8, false);
         mDialUdn = Helpers.parseStr(split, 9);
-        mDialTrustedHosts.clear();
-        mDialTrustedHosts.addAll(Helpers.parseStrList(split, 10));
+        mDialTrust.restore(Helpers.parseStrList(split, 10), System.currentTimeMillis());
     }
 
     private void persistState() {
         mAppPrefs.setData(DEVICE_LINK_DATA, Helpers.mergeData(
                 null, null, mIsDeviceLinkEnabled, mIsFinishOnDisconnectEnabled, mIsConnectMessagesEnabled,
-                mIsRemoteHistoryDisabled, mLastVideo, mIsConnectedBefore, mIsDialEnabled, mDialUdn, Helpers.mergeList(mDialTrustedHosts)
+                mIsRemoteHistoryDisabled, mLastVideo, mIsConnectedBefore, mIsDialEnabled, mDialUdn, Helpers.mergeList(mDialTrust.save())
         ));
 
         onDataChange();

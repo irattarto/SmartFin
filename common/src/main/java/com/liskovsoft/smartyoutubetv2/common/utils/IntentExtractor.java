@@ -64,7 +64,7 @@ public class IntentExtractor {
                 String[] ids = idList.split(","); // SmartFin: "video_ids=," gives an empty array (crash from any link)
                 videoId = ids.length > 0 ? ids[0] : null;
             } else if (VND_SCHEME.equals(uri.getScheme())) {
-                videoId = uri.getHost();
+                videoId = extractVndVideoId(uri);
             } else {
                 // Suppose that link type is https://youtu.be/lBeMDqcWTG8
                 videoId = uri.getLastPathSegment();
@@ -177,6 +177,38 @@ public class IntentExtractor {
      */
     public static boolean isValid(String videoId) {
         return videoId != null && videoId.matches("[A-Za-z0-9_-]{11}");
+    }
+
+    /**
+     * Handles both forms:<br/>
+     * vnd.youtube://8kKDjRmHp0g (hierarchical, id is the host)<br/>
+     * vnd.youtube:8kKDjRmHp0g (opaque, host is null)<br/>
+     * vnd.youtube:8kKDjRmHp0g?t=30 (opaque, host is null)
+     */
+    private static String extractVndVideoId(Uri uri) {
+        String host = uri.getHost();
+
+        if (host != null) {
+            return host;
+        }
+
+        String ssp = uri.getSchemeSpecificPart();
+
+        if (ssp == null) {
+            return null;
+        }
+
+        if (ssp.startsWith("//")) {
+            ssp = ssp.substring(2);
+        }
+
+        int queryStart = ssp.indexOf('?');
+
+        if (queryStart != -1) {
+            ssp = ssp.substring(0, queryStart);
+        }
+
+        return ssp;
     }
 
     public static boolean hasData(Intent intent) {
@@ -314,7 +346,7 @@ public class IntentExtractor {
         long multiplier = 1;
 
         if (unit != null && !unit.isEmpty()) {
-            switch (unit.toLowerCase()) {
+            switch (unit.toLowerCase(java.util.Locale.ROOT)) {
                 case "s":
                     multiplier = 1000;
                     break;

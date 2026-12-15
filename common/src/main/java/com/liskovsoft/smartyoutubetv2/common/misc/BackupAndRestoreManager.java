@@ -399,7 +399,7 @@ public class BackupAndRestoreManager implements MotherActivity.OnPermissions {
         File mediaDir = getExternalStorageDirectory();
         File dataDir = new File(mediaDir, "data");
         if (dataDir.exists()) {
-            File zipFile = new File(mediaDir,  "SmartTubeBackup.zip");
+            File zipFile = new File(mediaDir,  "SmartFinBackup.zip");
             ZipHelper2.zipDirectory(dataDir, zipFile);
         }
     }
@@ -419,7 +419,12 @@ public class BackupAndRestoreManager implements MotherActivity.OnPermissions {
         if (files != null) {
             for (File file : files) {
                 if (file.getName().endsWith(".zip")) {
-                    mHelper.unpackTempZip(file);
+                    try {
+                        mHelper.unpackTempZip(file);
+                    } catch (IllegalStateException e) { // damaged archive, the current data is kept
+                        Log.e(TAG, "Can't unpack %s: %s", file.getName(), e.getMessage());
+                        MessageHelpers.showLongMessage(mContext, e.getMessage());
+                    }
                     // More than one zip file
                     //break;
                 }

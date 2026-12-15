@@ -9,6 +9,7 @@ import androidx.work.Configuration;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
+import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.BrowseSection;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AddDeviceView;
@@ -22,9 +23,12 @@ import com.liskovsoft.smartyoutubetv2.common.app.views.SignInView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.SplashView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
 import com.liskovsoft.smartyoutubetv2.common.app.views.WebBrowserView;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.ExoMediaSourceFactory;
+import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.NetworkData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
+import com.liskovsoft.smartyoutubetv2.common.proxy.ProxyManager;
 import com.liskovsoft.smartyoutubetv2.tv.ui.adddevice.AddDeviceActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.browse.BrowseActivity;
 import com.liskovsoft.smartyoutubetv2.tv.ui.channel.ChannelActivity;
@@ -88,10 +92,28 @@ public class MainApplication extends Application implements Configuration.Provid
             }
         }
 
+        setupProxy(); // SmartFin: before anything can use the network
         com.liskovsoft.sharedutils.okhttp.DnsJavaConfig.init(this); // SmartFin: dnsjava 3 on Android
         Utils.isLowRamDevice(this); // SmartFin: detect low-RAM devices before any component asks isEnoughRam()
         setupGlobalExceptionHandler();
         setupViewManager();
+        // A live stream with only a SABR URL is asked its head over it, before the player exists (e.g. a prefetch)
+        ExoMediaSourceFactory.installSabrLiveHead();
+    }
+
+    /**
+     * SmartFin: apply the web proxy at process start. It was applied by the splash screen only, so the boot service, the
+     * background workers and the account restore could connect without it.<br/>
+     * NOTE: should run before GlobalPreferences is created: its init callbacks start the account restore.
+     */
+    private void setupProxy() {
+        try {
+            if (GeneralData.instance(this).isProxyEnabled()) {
+                new ProxyManager(this).configureSystemProxy();
+            }
+        } catch (RuntimeException e) { // e.g. the storage isn't available yet (direct boot)
+            Log.e("MainApplication", "Can't apply the web proxy: %s", e.getMessage());
+        }
     }
 
     /**

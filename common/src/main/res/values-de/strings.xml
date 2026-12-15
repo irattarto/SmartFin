@@ -265,7 +265,6 @@
     <string name="news_row_name">Nachrichten</string>
     <string name="breaking_news_row_name">Eilmeldungen</string>
     <string name="covid_news_row_name">Nachrichten zu COVID-19</string>
-    <string name="enable_voice_search">Globale Sprachsuche aktivieren (Firmware-Unterstützung erforderlich)</string>
     <string name="subscribe_unsubscribe_from_channel">Kanal abonnieren/nicht mehr abonnieren</string>
     <string name="app_backup_restore">Sichern/Wiederherstellen</string>
     <string name="app_backup">App-Daten sichern</string>
@@ -575,7 +574,6 @@
     <string name="unlock_all_formats_desc">Bei einigen Geräten meldet die Firmware fälschlicherweise, dass einige Formate nicht unterstützt werden, auch wenn sie es sind.\n(z.B. melden 1080p-Smart-TVs oft, dass 4k nicht unterstützt wird).</string>
     <string name="okhttp_desc">Diese Netzwerk-Engine ist die langsamste, hat aber eine gute Stabilität.</string>
     <string name="select_channel_section">Die entsprechende Kategorie öffnen, wenn die App über ATV-Kanäle gestartet wird</string>
-    <string name="enable_voice_search_desc">Die offizielle App wird durch eine sogenannte \"Bridge\" ersetzt. Eine Bridge hilft dabei, globale Suchanfragen an unsere App zu übertragen.</string>
     <string name="enable_master_password">Master-Passwort aktivieren</string>
     <string name="enter_master_password">Master-Passwort eingeben</string>
     <string name="disable_stream_buffer">Puffer für Streams deaktivieren</string>
@@ -732,7 +730,6 @@
     <string name="player_time_stretching_desc">Die Stimme klingt auch bei Geschwindigkeitsänderungen natürlich. Auf einigen Geräten kann dies zu einer erheblichen Leistungseinbuße führen.</string>
     <string name="queue_respects_playback_mode">Warteschlange berücksichtigt Wiedergabemodus</string>
     <string name="ignore_short_segments">Kurze Segmente ignorieren</string>
-    <string name="install_bridge">ATV/Amazon Bridge installieren</string>
     <string name="fix_empty_subs_and_channels">Fix empty Subscriptions and Channels</string>
     <string name="local_backup_not_supported">Die automatische Sicherung auf Android TV 11+ wird aufgrund von Systembeschränkungen nicht unterstützt. Verwenden Sie stattdessen GDrive.</string>
     <string name="rounded_card_corners">Abgerundete Kartenecken</string>

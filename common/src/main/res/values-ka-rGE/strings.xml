@@ -266,7 +266,6 @@
     <string name="news_row_name">სიახლეები</string>
     <string name="breaking_news_row_name">სასწრაფო სიახლეები</string>
     <string name="covid_news_row_name">სიახლეები კორონავირუსის შესახებ COVID-19</string>
-    <string name="enable_voice_search">გლობალური ძებნის ჩართვა (საჭიროა ოპ სისტემს მხარდაჭერა)</string>
     <string name="subscribe_unsubscribe_from_channel">არხის გამოწერა/გამოწერის გაუქმება</string>
     <string name="app_backup_restore">ბექაფი და აღდგენა</string>
     <string name="app_backup">აპლიკაციის მონაცემების სარეზერვო ასლის შექმნა</string>
@@ -569,7 +568,6 @@
     <string name="unlock_all_formats_desc">ზოგიერთ მოწყობილობაზე პროგრამული უზრუნველყოფა არასწორად აფიქსირებს ზოგიერთ ფორმატს, როგორც მხარდაუჭერელს, მაშინაც კი, თუ ისინი მხარდაუჭერელია.\n(მაგ. 1080p ჭკვიანი ტელევიზორები, როგორც წესი, 4k ფორმატს, როგორც მხარდაუჭერელს, აფიქსირებენ)</string>
     <string name="okhttp_desc">ეს ქსელური ძრავა ყველაზე ნელია, მაგრამ კარგი სტაბილურობით გამოირჩევა.</string>
     <string name="select_channel_section">გახსენით შესაბამისი განყოფილება, როდესაც აპლიკაცია ATV არხებიდან გაეშვება</string>
-    <string name="enable_voice_search_desc">ოფიციალური აპლიკაცია ჩანაცვლდება ე.წ. „ხიდით“. ხიდი ხელს უწყობს გლობალური ძიების მოთხოვნების ჩვენს აპლიკაციაში გადატანას.</string>
     <string name="enable_master_password">მასტერ-პაროლის ჩართვა</string>
     <string name="enter_master_password">შეიყვანეთ მასტერ-პაროლი</string>
     <string name="disable_stream_buffer">ბუფერის გამორთვა სტრიმებზე</string>
@@ -733,7 +731,6 @@
     <string name="enable_conscrypt_desc">აუმჯობესებს HTTPS, TLS და VPN თავსებადობას ზოგიერთ მოწყობილობაზე, მაგრამ ზოგჯერ შეიძლება გამოიწვიოს დაკვრის პრობლემები ან ქსელის მუშაობის შენელება.</string>
     <string name="network_settings">ქსელის პარამეტრები</string>
     <string name="comments_disabled">კომენტარები გამორთულია ამ ვიდეოსთვის</string>
-    <string name="install_bridge">დააინსტალირე ATV/Amazon bridge</string>
     <string name="fix_empty_subs_and_channels">ცარიელი გამოწერებისა და არხების გამოსწორება</string>
     <string name="premium_users_only">მხოლოდ პრემიუმის მფლობელებს. გამოასწორა არათავსებადი ვიდეო ფორმატების ცხრილი</string>
     <string name="lb_playback_controls_closed_captioning_disable">გამორთე დახურული გადაღება</string>

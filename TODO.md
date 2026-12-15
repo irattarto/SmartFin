@@ -34,12 +34,12 @@ The status of the audit findings and planned work. The full audit (21 Nov 2026) 
 - [x] commons-io copy: vulnerable XmlStreamReader & co. (CVE-2024-47554) removed (unused)
 - [x] DIAL server: Host/Origin check, bounded thread pool, pairing rate limit, on-screen notice
 - [x] R8 code shrinking on, logcat debug/verbose output stripped in release
-- [ ] `androidx.javascriptengine` sandbox on Android 8+, keep j2v8 as fallback on 7.x
+- [x] `androidx.javascriptengine` sandbox where supported, j2v8 as the fallback (the sandbox has no ICU data: see SandboxEngine, NO_LOCALE_DATA_SCRIPT)
 - [x] AndroidX core/core-ktx 1.13.1 (were mismatched), annotation 1.9.1; appcompat/fragment/leanback stay pinned (modded copies)
 - [x] Update manifest with SHA-256 per APK (tools/make_update_manifest.py); updater verifies the hash
 - [x] Backup import from other apps: copied to private cache, confirmation before anything is replaced
 - [x] Resource shrinking on (themes looked up by name kept via keep.xml)
-- [x] JitPack restricted to com.github.* (dependency verification metadata: later)
+- [x] JitPack restricted to com.github.* (dependency verification: gradle/verification-metadata.xml)
 - [x] FileProvider shares only cache/update/ (the update APK)
 - [x] Links from other apps no longer bypass the account password
 - [x] Channel links by handle (youtube.com/@name) open the channel (resolve_url API; was broken upstream too)
@@ -67,7 +67,8 @@ The status of the audit findings and planned work. The full audit (21 Nov 2026) 
 ### Android 13-15
 - [ ] Storage Access Framework for backups on Android 10+ (`requestLegacyExternalStorage` is ignored on 11+)
 - [ ] RemoteControlService: `connectedDevice` service type / no start from BOOT_COMPLETED (needed for targetSdk 35)
-- [ ] targetSdk 35/36, 16 KB page alignment for native libs (j2v8, Cronet, conscrypt)
+- [x] 16 KB page alignment: all arm64 native libs already have it (checked in the 1.1.0 build)
+- [ ] targetSdk 35/36: not needed while installing from GitHub. The boot start of RemoteControlService has to change first (see above); then test boot, casting and backups
 - [ ] Non-transitive R classes (refactor R imports), then drop `android.nonTransitiveRClass=false`
 
 ### TV / projector experience
@@ -85,6 +86,9 @@ The status of the audit findings and planned work. The full audit (21 Nov 2026) 
 ### Needs a real device to test (the emulator has no PiP feature, HW decoders or HDR display)
 - [ ] PiP button, Continue watching row, HDR-aware Auto, frame-rate hint, default quality on 1080p and 4K boxes
 - [ ] Small follow-ups: refresh the PiP button icon when paused from the remote; clear the frame-rate hint when auto frame rate restores the display mode
+
+### Watch upstream
+- [ ] "Add device" (link with TV code) fails for SmartTube users since 14 Dec 2026 (yuliskov/SmartTube#6658), YouTube asks for something new. Port the fix when it's out
 
 ### Ideas
 - [ ] Separate update channel for beta builds (`smartfin_beta.json`)

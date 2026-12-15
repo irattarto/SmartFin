@@ -238,7 +238,6 @@
     <string name="news_row_name">Вести</string>
     <string name="breaking_news_row_name">Ударне вести</string>
     <string name="covid_news_row_name">КОВИД-19 дезинформације</string>
-    <string name="enable_voice_search">Укључи гласовну претрагу</string>
     <string name="subscribe_unsubscribe_from_channel">Пријави/Одјави се са канала</string>
     <string name="skip_each_segment_once">Не прескачи делове поново</string>
     <string name="disable_ok_long_press">Искључи дуг притисак за ОК дугме</string>
@@ -573,7 +572,6 @@
     <string name="unlock_all_formats_desc">На неким уређајима фирмвер нетачно пријављује да одређени формати нису подржани, иако јесу.\n(нпр. 1080п паметни телевизори често пријављују да 4к није подржан).</string>
     <string name="okhttp_desc">Овај мрежни мотор је најспорији али има добру стабилност.</string>
     <string name="select_channel_section">Отвори одговарајући одељак када се апликација покрене са ATV канала</string>
-    <string name="enable_voice_search_desc">Званична апликација биће замењена такозваним \"мостом\". Мост помаже да се глобални захтеви претраге проследе нашој апликацији.</string>
     <string name="enable_master_password">Укључи главну лозинку</string>
     <string name="enter_master_password">Унесите главну лозинку</string>
     <string name="disable_stream_buffer">Искључи бафер на живим емитовањима</string>
@@ -738,7 +736,6 @@
     <string name="player_time_stretching_desc">Чува природан глас при промени брзине. Може значајно смањити перформансе на неким уређајима.</string>
     <string name="queue_respects_playback_mode">Ред чекања поштује режим репродукције</string>
     <string name="ignore_short_segments">Игнориши кратке сегменте</string>
-    <string name="install_bridge">Инсталирај ATV/Amazon мост</string>
     <string name="fix_empty_subs_and_channels">Поправи празне Претплате и Канале</string>
     <string name="local_backup_not_supported">Аутоматска резервна копија на Android TV 11+ није подржана због системских ограничења. Користите GDrive.</string>
     <string name="rounded_card_corners">Заобљени углови картица</string>

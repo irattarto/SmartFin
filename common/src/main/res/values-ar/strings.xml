@@ -235,7 +235,6 @@
     <string name="popular_uploads_row_name">الفيديوهات الرائجة</string>
     <string name="breaking_news_row_name">أخبار عاجلة</string>
     <string name="covid_news_row_name">أخبار كوفيد-19</string>
-    <string name="enable_voice_search">تمكين البحث العام (يحتاج إلى دعم البرامج الثابتة)</string>
     <string name="subscribe_unsubscribe_from_channel">اشتراك/إلغاء الاشتراك من القناة</string>
     <string name="app_backup_restore">النسخ الاحتياطي/الاستعادة</string>
     <string name="app_backup">نسخ احتياطي للبيانات</string>
@@ -530,7 +529,6 @@
     <string name="select_channel_section">الانتقال للقسم المقابل عند فتح التطبيق من قنوات ATV</string>
     <string name="live_stream_fix_4k_desc">تحذير: هذا التعديل يعطل إعادة تشغيل البث. يحسن أداء البث المباشر بشكل كبير. أقصى دقة هي 4K.</string>
     <string name="live_stream_fix_4k">إصلاح البث المباشر (4K)</string>
-    <string name="enable_voice_search_desc">سيتم استبدال التطبيق الرسمي بما يسمى \"bridge\". يساعد الجسر في نقل طلبات البحث العامة إلى تطبيقنا.</string>
     <string name="not_recommend_channel">عدم اقتراح القناة</string>
     <string name="you_wont_see_this_channel">لن ترى هذه القناة في الاقتراحات</string>
     <string name="enable_master_password">تمكين كلمة المرور الرئيسية</string>
@@ -732,7 +730,6 @@
     <string name="fix_empty_subs_and_channels">إصلاح الاشتراكات والقنوات الفارغة</string>
     <string name="local_backup_not_supported">لا يدعم نظام Android TV 11 والإصدارات الأحدث ميزة النسخ الاحتياطي التلقائي بسبب قيود النظام. استخدم Google Drive بدلًا من ذلك.</string>
     <string name="rounded_card_corners">زوايا البطاقات مدوّرة</string>
-    <string name="install_bridge">تثبيت ATV/Amazon Bridge</string>
     <string name="player_time_stretching">تمديد زمن الصوت</string>
     <string name="player_time_stretching_desc">يحافظ على طبيعة الصوت عند تغيير السرعة. قد يقلل الأداء بشكل ملحوظ على بعض الأجهزة.</string>
     <string name="queue_respects_playback_mode">قائمة الانتظار تلتزم بوضع التشغيل</string>

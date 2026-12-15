@@ -266,7 +266,6 @@
     <string name="news_row_name">Zprávy</string>
     <string name="breaking_news_row_name">Nejnovější zprávy</string>
     <string name="covid_news_row_name">COVID-19 zprávy</string>
-    <string name="enable_voice_search">Povolit globální vyhledávání (nutná podpora firmwaru)</string>
     <string name="subscribe_unsubscribe_from_channel">Přihlásit/Odhlásit k odběru kanálu</string>
     <string name="app_backup_restore">Záloha/Obnovení</string>
     <string name="app_backup">Zálohovat data aplikace</string>
@@ -577,7 +576,6 @@
     <string name="unlock_all_formats_desc">Na některých zařízeních firmware nesprávně hlásí určité formáty jako nepodporované i když podporované jsou.\n(např. chytré televize s rozlišením 1080p mají tendenci hlásit 4K jako nepodporované)</string>
     <string name="okhttp_desc">Tento síťový vyhledávač je nejpomalejší, ale má dobrou stabilitu.</string>
     <string name="select_channel_section">Otevřít odpovídající sekci při spuštění aplikace z kanálů ATV</string>
-    <string name="enable_voice_search_desc">Oficiální aplikace bude nahrazena tzv. \"mostem\". Most pomáhá přenášet požadavky globálního vyhledávání do této aplikace.</string>
     <string name="enable_master_password">Povolit hlavní heslo</string>
     <string name="enter_master_password">Zadejte hlavní heslo</string>
     <string name="disable_stream_buffer">Zakázat vyrovnávací paměť u vysílání</string>
@@ -736,7 +734,6 @@
     <string name="player_time_stretching_desc">Zachovává přirozený hlas i při změně rychlosti. Na některých zařízeních může výrazně snížit výkon.</string>
     <string name="queue_respects_playback_mode">Fronta respektuje režim přehrávání</string>
     <string name="ignore_short_segments">Ignorovat krátké segmenty</string>
-    <string name="install_bridge">Nainstalovat ATV/Amazon most</string>
     <string name="fix_empty_subs_and_channels">Oprava prázdných Odběrů a Kanálů</string>
     <string name="local_backup_not_supported">Automatické zálohování na Android TV 11+ není podporováno z důvodu systémových omezení. Použijte místo toho GDrive.</string>
     <string name="rounded_card_corners">Zaoblené rohy karet</string>

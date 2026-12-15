@@ -258,7 +258,6 @@
     <string name="news_row_name">Wiadomości</string>
     <string name="breaking_news_row_name">Z ostatniej chwili</string>
     <string name="covid_news_row_name">Wieści dot. COVID-19</string>
-    <string name="enable_voice_search">Włącz wyszukiwanie głosowe (wymagana obsługa przez oprogramowanie wewnętrzne)</string>
     <string name="subscribe_unsubscribe_from_channel">Subskrybuj/Anuluj subskrypcję Kanału</string>
     <string name="app_backup_restore">Kopia zapasowa/Przywracanie</string>
     <string name="app_backup">Utwórz kopię zapasową</string>
@@ -560,7 +559,6 @@
     <string name="unlock_all_formats_desc">W przypadku niektórych urządzeń ich oprogramowanie wewnętrzne (firmware) nieprawidłowo rozpoznaje pewne formaty jako nieobsługiwane.\nNa przykład telewizory Smart TV FHD zwykle zgłaszają format UHD jako nieobsługiwany</string>
     <string name="okhttp_desc">Biblioteka mało wydajna, ale zapewnia wysoką stabilność działania</string>
     <string name="select_channel_section">Otwórz odpowiednią sekcję, kiedy aplikacja jest uruchamiana z ATV Channels</string>
-    <string name="enable_voice_search_desc">Oficjalna aplikacja będzie zastąpiona aplikacją Bridge, to pomoże przenieść wyszukiwane zapytania do naszej aplikacji</string>
     <string name="enable_master_password">Włącz hasło główne</string>
     <string name="enter_master_password">Wpisz hasło główne</string>
     <string name="disable_stream_buffer">Wyłącz buforowanie dla transmisji</string>
@@ -735,7 +733,6 @@
     <string name="fix_empty_subs_and_channels">Napraw puste Subskrypcje i Kanały</string>
     <string name="local_backup_not_supported">Automatyczne tworzenie kopii zapasowych na telewizorach z systemem Android TV 11 i nowszym nie jest obsługiwane ze względu na ograniczenia systemowe. Zamiast tego użyj GDrive. </string>
     <string name="rounded_card_corners">Zaokrąglone rogi kart</string>
-    <string name="install_bridge">Zainstaluj most ATV/Amazon</string>
     <string name="sidebar_notification">Pokaż powiadomienie na pasku bocznym</string>
     <string name="player_unexpected_error">Nieoczekiwany błąd odtwarzania</string>
     <string name="color_scheme_dark_blue_oled">Ciemnoniebieski (OLED)</string>

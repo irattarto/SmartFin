@@ -18,7 +18,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.AppDialogUtil;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 
-import javax.annotation.Nullable;
+import androidx.annotation.Nullable;
 
 public class VideoStateController extends BasePlayerController {
     private static final String TAG = VideoStateController.class.getSimpleName();
@@ -334,7 +334,7 @@ public class VideoStateController extends BasePlayerController {
         State state = getStateService().getByVideoId(getVideo() != null ? getVideo().videoId : null);
         if (state != null && getPlayerData().isSpeedPerVideoEnabled()) {
             lastSpeed = !Helpers.floatEquals(1.0f, state.speed) ? state.speed : lastSpeed;
-            getStateService().save(new State(state.video, state.positionMs, state.durationMs, enabled ? 1.0f : lastSpeed));
+            getStateService().save(new State(state.video, state.positionMs, state.durationMs, enabled ? 1.0f : lastSpeed), !isHistoryPrivate(state.video));
         }
 
         if (Helpers.floatEquals(lastSpeed, 1.0f) || getPlayerTweaksData().isSpeedButtonOldBehaviorEnabled()) {
@@ -356,7 +356,7 @@ public class VideoStateController extends BasePlayerController {
         settingsPresenter.showDialog(getContext().getString(R.string.video_speed), () -> {
             State state = getStateService().getByVideoId(getVideo() != null ? getVideo().videoId : null);
             if (state != null && getPlayerData().isSpeedPerVideoEnabled()) {
-                getStateService().save(new State(state.video, state.positionMs, state.durationMs, getPlayerData().getSpeed(getVideo().channelId)));
+                getStateService().save(new State(state.video, state.positionMs, state.durationMs, getPlayerData().getSpeed(getVideo().channelId)), !isHistoryPrivate(state.video));
             }
         });
     }
@@ -424,7 +424,7 @@ public class VideoStateController extends BasePlayerController {
 
         if (state != null) {
             if (getPlayerData().isSpeedPerVideoEnabled()) {
-                getStateService().save(new State(video, 0, state.durationMs, state.speed));
+                getStateService().save(new State(video, 0, state.durationMs, state.speed), !isHistoryPrivate(video));
             } else {
                 getStateService().removeByVideoId(video.videoId);
             }
@@ -534,12 +534,12 @@ public class VideoStateController extends BasePlayerController {
         boolean isLiveBroken = video.isLive && durationMs <= 30_000; // live without a history
         if (isPositionActual && !isLiveBroken) { // partially viewed
             State state = new State(video, positionMs, durationMs, getPlayer().getSpeed());
-            getStateService().save(state);
+            getStateService().save(state, !isHistoryPrivate(video));
             // Sync video. You could safely use it later to restore state.
             video.sync(state);
         } else { // fully viewed
             // Mark video as fully viewed. This could help to restore proper progress marker on the video card later.
-            getStateService().save(new State(video, durationMs, durationMs, getPlayer().getSpeed()));
+            getStateService().save(new State(video, durationMs, durationMs, getPlayer().getSpeed()), !isHistoryPrivate(video));
             video.markFullyViewed();
         }
 
@@ -587,13 +587,20 @@ public class VideoStateController extends BasePlayerController {
     private void updateHistory() {
         Video video = getVideo();
 
-        if (video == null || mIncognito || getPlayer() == null || !getPlayer().containsMedia()
-                || (video.isRemote && getRemoteControlData().isRemoteHistoryDisabled())
-                || getGeneralData().getHistoryState() == GeneralData.HISTORY_DISABLED) {
+        if (video == null || getPlayer() == null || !getPlayer().containsMedia() || isHistoryPrivate(video)) {
             return;
         }
 
         MediaServiceManager.instance().updateHistory(video, Math.max(getPlayer().getPositionMs(), 3_000)); // 0 == fully watched
+    }
+
+    /**
+     * SmartFin: the playback shouldn't leave traces: neither in the YouTube history nor on the TV home screen
+     */
+    private boolean isHistoryPrivate(Video video) {
+        return mIncognito
+                || (video != null && video.isRemote && getRemoteControlData().isRemoteHistoryDisabled())
+                || getGeneralData().getHistoryState() == GeneralData.HISTORY_DISABLED;
     }
 
     /**
@@ -696,7 +703,7 @@ public class VideoStateController extends BasePlayerController {
         ScreensaverManager screensaverManager = getScreensaverManager();
 
         // Card previews shouldn't keep the screen on
-        if (screensaverManager == null || isEmbedPlayer()) {
+        if (screensaverManager == null || isEmbedMuted()) {
             return;
         }
 

@@ -266,7 +266,6 @@
     <string name="news_row_name">Նորություններ</string>
     <string name="breaking_news_row_name">Թարմ նորություններ</string>
     <string name="covid_news_row_name">COVID-19 նորություններ</string>
-    <string name="enable_voice_search">Միացնել գլոբալ որոնումը (պահանջվում է սարքաշարի աջակցություն)</string>
     <string name="subscribe_unsubscribe_from_channel">Բաժանորդագրվել ալիքին/չեղարկել բաժանորդագրությունը</string>
     <string name="app_backup_restore">Պահուստավորում/վերականգնում</string>
     <string name="app_backup">Պահուստավորել հավելվածի տվյալները</string>
@@ -577,7 +576,6 @@
     <string name="unlock_all_formats_desc">Որոշ սարքերում միջնակարգավորման ծրագիրը սխալմամբ հայտնում է, որ որոշ ձևաչափեր չեն աջակցվում, թեև դրանք աջակցվում են։\n(օրինակ՝ 1080p խելացի հեռուստացույցները հաճախ հայտնում են, որ 4K-ն չի աջակցվում)։</string>
     <string name="okhttp_desc">Այս ցանցային շարժիչը ամենադանդաղն է, բայց ունի լավ կայունություն։</string>
     <string name="select_channel_section">Բացել համապատասխան բաժինը, երբ հավելվածը գործարկվում է ATV Channels-ից</string>
-    <string name="enable_voice_search_desc">Պաշտոնական հավելվածը կփոխարինվի այսպես կոչված «կամրջով»։ Կամուրջը օգնում է գլոբալ որոնման հարցումները փոխանցել մեր հավելվածին։</string>
     <string name="enable_master_password">Միացնել հիմնական գաղտնաբառը</string>
     <string name="enter_master_password">Մուտքագրեք հիմնական գաղտնաբառը</string>
     <string name="disable_stream_buffer">Անջատել բուֆերը հեռարձակումների համար</string>
@@ -738,7 +736,6 @@
     <string name="player_time_stretching_desc">Արագությունը փոխելիս պահպանում է ձայնի բնականությունը։ Որոշ սարքերում կարող է զգալիորեն նվազեցնել արտադրողականությունը։</string>
     <string name="queue_respects_playback_mode">Հերթը հաշվի է առնում նվագարկման ռեժիմը</string>
     <string name="ignore_short_segments">Անտեսել կարճ հատվածները</string>
-    <string name="install_bridge">Տեղադրել ATV/Amazon կամուրջ</string>
     <string name="fix_empty_subs_and_channels">Ուղղել դատարկ Բաժանորդագրությունները և Ալիքները</string>
     <string name="local_backup_not_supported">Ավտոմատ պահուստավորումը Android TV 11+-ում չի աջակցվում համակարգի սահմանափակումների պատճառով։ Փոխարենը օգտագործեք GDrive։</string>
     <string name="rounded_card_corners">Կլորացված քարտերի անկյուններ</string>

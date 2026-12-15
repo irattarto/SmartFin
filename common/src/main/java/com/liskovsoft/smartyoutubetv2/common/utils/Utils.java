@@ -1108,7 +1108,7 @@ public class Utils {
     }
 
     private static String createTransactionID() {
-        return UUID.randomUUID().toString().replaceAll("-", "").toUpperCase();
+        return UUID.randomUUID().toString().replaceAll("-", "").toUpperCase(java.util.Locale.ROOT);
     }
 
     /**

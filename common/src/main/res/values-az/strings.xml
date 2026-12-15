@@ -267,7 +267,6 @@
     <string name="news_row_name">Xəbərlər</string>
     <string name="breaking_news_row_name">Son xəbərlər</string>
     <string name="covid_news_row_name">COVID-19 xəbərləri</string>
-    <string name="enable_voice_search">Qlobal axtarışı aktivləşdir (proqram təminatı dəstəyi tələb olunur)</string>
     <string name="subscribe_unsubscribe_from_channel">Kanal abunəliyi / abunəlikdən çıxma</string>
     <string name="app_backup_restore">Nüsxələmə / Bərpa</string>
     <string name="app_backup">Tətbiq məlumatlarının ehtiyat nüsxəsini çıxar</string>
@@ -578,7 +577,6 @@
     <string name="unlock_all_formats_desc">Bəzi cihazlarda proqram təminatı səhv olaraq bəzi formatları dəstəklənməyən kimi göstərir, hətta dəstəkləsələr belə.\n(məsələn, 1080p smart televizorlar adətən 4K-nı dəstəklənmədiyini bildirir).</string>
     <string name="okhttp_desc">Bu şəbəkə mühərriki ən yavaş olanıdır, lakin yaxşı sabitliyə malikdir.</string>
     <string name="select_channel_section">Tətbiq ATV Kanallarından işə salındıqda müvafiq bölməni aç</string>
-    <string name="enable_voice_search_desc">Rəsmi tətbiq \"bridge\" ilə əvəz olunacaq. Körpü qlobal axtarış sorğularını bizim tətbiqimizə ötürməyə kömək edir.</string>
     <string name="enable_master_password">Əsas şifrəni aktivləşdir</string>
     <string name="enter_master_password">Əsas şifrəni daxil edin</string>
     <string name="disable_stream_buffer">Yayımlarda buferi söndür</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">Sürəti dəyişdirərkən səsi təbii saxlayır. Bəzi cihazlarda performansı əhəmiyyətli dərəcədə azalda bilər.</string>
     <string name="queue_respects_playback_mode">Növbə oynatma rejiminə riayət edir</string>
     <string name="ignore_short_segments">Qısa segmentlərə məhəl qoyma</string>
-    <string name="install_bridge">ATV / Amazon körpüsünü quraşdır</string>
     <string name="fix_empty_subs_and_channels">Boş abunəlikləri və kanalları düzəlt</string>
     <string name="local_backup_not_supported">Android TV 11+ üzərində avtomatik ehtiyat nüsxə sistem məhdudiyyətlərinə görə dəstəklənmir. Əvəzində GDrive istifadə edin.</string>
     <string name="rounded_card_corners">Dəyirmi kart küncləri</string>

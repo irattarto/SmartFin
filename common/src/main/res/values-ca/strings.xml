@@ -244,7 +244,6 @@
     <string name="popular_uploads_row_name">Càrregues populars</string>
     <string name="breaking_news_row_name">Notícies d\'última hora</string>
     <string name="covid_news_row_name">Notícies sobre el covid-19</string>
-    <string name="enable_voice_search">Activa la cerca per veu</string>
     <string name="subscribe_unsubscribe_from_channel">Subscriu/cancel·la la subscripció al canal</string>
     <string name="app_backup_restore">Restaurar còpia de seguretat</string>
     <string name="app_backup">Còpia de seguretat de dades</string>
@@ -579,7 +578,6 @@
     <string name="unlock_all_formats_desc">En alguns dispositius, el programari informa incorrectament que alguns formats no són compatibles, tot i que ho són.\n(p. ex., els televisors intel·ligents de 1080p solen informar que el 4K no és compatible).</string>
     <string name="okhttp_desc">Aquest motor de xarxa és el més lent, però té bona estabilitat.</string>
     <string name="select_channel_section">Obre la secció corresponent quan l\'aplicació s\'inicia des de ATV Channels</string>
-    <string name="enable_voice_search_desc">L\'aplicació oficial se substituirà per l\'anomenat «pont». Un pont ajuda a transferir les sol·licituds de cerca global a la nostra aplicació.</string>
     <string name="enable_master_password">Activa la contrasenya mestra</string>
     <string name="enter_master_password">Introduïu la contrasenya mestra</string>
     <string name="disable_stream_buffer">Desactiva la memòria intermèdia a les emissions</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">Manté la veu natural en canviar la velocitat. Pot reduir considerablement el rendiment en alguns dispositius.</string>
     <string name="queue_respects_playback_mode">La cua respecta el mode de reproducció</string>
     <string name="ignore_short_segments">Ignora els segments curts</string>
-    <string name="install_bridge">Instal·la el pont ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Corregeix les subscripcions i els canals buits</string>
     <string name="local_backup_not_supported">La còpia de seguretat automàtica a Android TV 11+ no és compatible a causa de les restriccions del sistema. Feu servir GDrive.</string>
     <string name="rounded_card_corners">Cantonades arrodonides de les targetes</string>

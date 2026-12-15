@@ -235,7 +235,6 @@
     <string name="popular_uploads_row_name">लोकप्रिय अपलोड </string>
     <string name="breaking_news_row_name">ताज़ा खबर</string>
     <string name="covid_news_row_name">कोविड-19 समाचार </string>
-    <string name="enable_voice_search">ध्वनि खोज चालू </string>
     <string name="subscribe_unsubscribe_from_channel">चैनल से जुड़े/निकले </string>
     <string name="app_backup_restore">बैकअप/बहाल करे </string>
     <string name="app_backup">बैकअप डाटा </string>
@@ -540,7 +539,6 @@
     <string name="unlock_all_formats_desc">कुछ डिवाइस पर फ़र्मवेयर कुछ प्रारूपों को असमर्थित के रूप में रिपोर्ट करता है, भले ही वे समर्थित हों।\n(उदाहरण के लिए, 1080p स्मार्ट टीवी 4k को असमर्थित दर्शाता हैं)।</string>
     <string name="okhttp_desc">यह नेटवर्क स्टैक सबसे धीमा है लेकिन स्थिर है।</string>
     <string name="select_channel_section">ATV चैनलों से ऐप लॉन्च होने पर संबंधित अनुभाग खोलें</string>
-    <string name="enable_voice_search_desc">आधिकारिक ऐप को ब्रिज ऐप से बदल दिया जाएगा। वह खोज अनुरोधों को ऐप पर स्थानांतरित करने में मदद करता है।</string>
     <string name="enable_master_password">मुख्य पासवर्ड चालू करें</string>
     <string name="enter_master_password">मुख्य पासवर्ड दर्ज करें</string>
     <string name="disable_stream_buffer">स्ट्रीम पर बफ़र रोके</string>
@@ -739,7 +737,6 @@
     <string name="player_time_stretching_desc">गति बदलते समय आवाज़ को स्वाभाविक बनाए रखता है। कुछ डिवाइस पर प्रदर्शन काफ़ी कम हो सकता है।</string>
     <string name="queue_respects_playback_mode">कतार प्लेबैक मोड का पालन करती है</string>
     <string name="ignore_short_segments">छोटे खंडों को अनदेखा करें</string>
-    <string name="install_bridge">ATV/Amazon ब्रिज इंस्टॉल करें</string>
     <string name="fix_empty_subs_and_channels">खाली सदस्यताएं और चैनल ठीक करें</string>
     <string name="local_backup_not_supported">सिस्टम प्रतिबंधों के कारण Android TV 11+ पर स्वचालित बैकअप समर्थित नहीं है। इसके बजाय GDrive का उपयोग करें।</string>
     <string name="rounded_card_corners">गोल कार्ड कोने</string>

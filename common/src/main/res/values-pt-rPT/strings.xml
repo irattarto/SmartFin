@@ -265,7 +265,6 @@
     <string name="news_row_name">Notícias</string>
     <string name="breaking_news_row_name">Notícias em destaque</string>
     <string name="covid_news_row_name">Notícias COVID-19</string>
-    <string name="enable_voice_search">Ativar pesquisa global (requer suporte de firmware)</string>
     <string name="subscribe_unsubscribe_from_channel">Subscrever/Cancelar subscrição no canal</string>
     <string name="app_backup_restore">Backup/Restauro</string>
     <string name="app_backup">Criar backup</string>
@@ -575,7 +574,6 @@
     <string name="unlock_all_formats_desc">Em alguns dispositivos, o firmware reporta alguns formatos como não suportados, mesmo que o sejam.\nExemplo: TV inteligentes com resolução 1080p tendem a reportar o formato 4k como não suportado)</string>
     <string name="okhttp_desc">Este mecanismo de rede é mais lento, mas tem muita estabilidade.</string>
     <string name="select_channel_section">Abrir secção respetiva ao iniciar a aplicação a partir de canais ATV</string>
-    <string name="enable_voice_search_desc">A aplicação oficial será substituída por uma \'bridge\'. A \'bridge\' ajuda a transferir os pedidos de pesquisa para a nossa aplicação.</string>
     <string name="enable_master_password">Ativar palavra-passe global</string>
     <string name="enter_master_password">Introduza a palavra-passe global</string>
     <string name="disable_stream_buffer">Desativar \'buffer\' nas emissões em direto</string>
@@ -738,7 +736,6 @@
     <string name="player_time_stretching_desc">Mantém a voz natural ao alterar a velocidade. Pode reduzir significativamente o desempenho em alguns dispositivos.</string>
     <string name="queue_respects_playback_mode">A fila respeita o modo de reprodução</string>
     <string name="ignore_short_segments">Ignorar segmentos curtos</string>
-    <string name="install_bridge">Instalar a ponte ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Corrigir Subscrições e Canais vazios</string>
     <string name="local_backup_not_supported">O backup automático no Android TV 11+ não é suportado devido a restrições do sistema. Utilize o GDrive.</string>
     <string name="rounded_card_corners">Cantos arredondados dos cartões</string>

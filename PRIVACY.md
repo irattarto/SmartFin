@@ -18,7 +18,7 @@ This page lists every service the app contacts, and what each one receives.
 | **SponsorBlock** | `sponsor.ajay.app`, or the server you choose | Only the first 4 characters of the SHA-256 hash of the video ID, never the ID itself. Each such prefix is shared by a very large number of YouTube videos, so the server can't tell which one you watch; the app picks the right one on the device. Read-only: no account, no user ID, nothing is submitted. |
 | **Dislike count** | `returnyoutubedislikeapi.com` | The ID of each video you play. The settings screen says so next to the option. |
 | **Google DNS** (DNS setting) | Google public DNS | The host names the app connects to. |
-| **Casting from a phone** (DIAL) | Phones on your local network | Pairing only. New phones must be approved on the TV. |
+| **Casting from a phone** (DIAL) | Phones on your local network | Pairing only. New phones must be approved on the TV. For a phone you always allow, the TV stores its local network address and the ID of its YouTube app, until it isn't used for 30 days. |
 
 ## Never
 

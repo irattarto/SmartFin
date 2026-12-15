@@ -25,6 +25,11 @@ import com.liskovsoft.smartyoutubetv2.common.utils.IntentExtractor;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 import io.reactivex.disposables.Disposable;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
+import com.liskovsoft.smartyoutubetv2.common.misc.MotherActivity;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -44,6 +49,14 @@ public class RemoteController extends BasePlayerController implements OnDataChan
     private Disposable mActionUp;
     private ContentObserver mVolumeObserver;
     private long mVolumeSelfChangeMs;
+    // SmartFin: a phone waiting for approval, see isBlocked
+    private static final long BLOCKED_ASK_INTERVAL_MS = 30_000;
+    private static final long SESSION_CLOSE_MS = 90_000; // longer than the read timeout of the session
+    private String mBlockedHost;
+    private String mBlockedId;
+    private String mBlockedName;
+    private long mBlockedAskedMs;
+    private boolean mIsDisconnecting;
 
     public RemoteController(Context context) {
         // Start receiving a commands as early as possible
@@ -270,7 +283,94 @@ public class RemoteController extends BasePlayerController implements OnDataChan
         Utils.removeCallbacks(mStartListeningInt);
     }
 
+    /**
+     * SmartFin: second half of the casting handshake (see DialTrustStore). A phone that came from the address of a trusted one,
+     * but has another id, can't control the TV until it's approved on the screen.
+     */
+    private boolean isBlocked(Command command) {
+        if (command.getType() == Command.TYPE_CONNECTED) {
+            String host = mRemoteControlData.checkDialPhone(command.getDeviceId());
+            if (host != null) {
+                Log.e(TAG, "Unknown phone at the address of a trusted one. Waiting for approval");
+                mBlockedHost = host;
+                mBlockedId = command.getDeviceId();
+                mBlockedName = command.getDeviceName();
+                mBlockedAskedMs = 0;
+            } else if (mBlockedHost != null && !Helpers.equals(mBlockedId, command.getDeviceId()) && !mIsDisconnecting) {
+                mBlockedHost = null; // the trusted phone has joined after all
+            }
+        } else if (command.getType() == Command.TYPE_DISCONNECTED && mBlockedHost != null
+                && Helpers.equals(mBlockedId, command.getDeviceId())) {
+            mBlockedHost = null;
+        }
+
+        if (mBlockedHost == null) {
+            return false;
+        }
+
+        askToAllowPhone();
+
+        return true;
+    }
+
+    private void askToAllowPhone() {
+        long nowMs = System.currentTimeMillis();
+
+        if (mIsDisconnecting || nowMs - mBlockedAskedMs < BLOCKED_ASK_INTERVAL_MS) {
+            return;
+        }
+
+        mBlockedAskedMs = nowMs;
+
+        MotherActivity activity = MotherActivity.getForegroundActivity();
+
+        if (activity == null || activity.isFinishing()) {
+            MessageHelpers.showLongMessage(getContext(), R.string.dial_open_app_to_allow);
+            return;
+        }
+
+        String host = mBlockedHost;
+        String id = mBlockedId;
+        AppDialogPresenter dialog = AppDialogPresenter.instance(activity);
+        String title = activity.getString(R.string.dial_new_device_title, mBlockedName != null ? mBlockedName : host);
+
+        List<OptionItem> options = new ArrayList<>();
+        options.add(UiOptionItem.from(activity.getString(R.string.dial_allow_once), option -> {
+            dialog.goBack();
+            mBlockedHost = null;
+        }));
+        options.add(UiOptionItem.from(activity.getString(R.string.dial_always_allow), option -> {
+            dialog.goBack();
+            mBlockedHost = null;
+            mRemoteControlData.addDialTrustedPhone(host, id);
+        }));
+        options.add(UiOptionItem.from(activity.getString(R.string.dial_deny_disconnect), option -> {
+            dialog.goBack();
+            disconnectAllPhones();
+        }));
+
+        dialog.appendStringsCategory(title, options);
+        dialog.showDialog(title);
+    }
+
+    /**
+     * YouTube has no command to disconnect one phone, so this TV gets a new session id. Commands of the old session are ignored
+     * until it's closed.
+     */
+    private void disconnectAllPhones() {
+        mIsDisconnecting = true;
+        RxHelper.execute(mRemoteControlService.resetDataObserve());
+        Utils.postDelayed(() -> {
+            mIsDisconnecting = false;
+            mBlockedHost = null;
+        }, SESSION_CLOSE_MS);
+    }
+
     private void processCommand(Command command) {
+        if (isBlocked(command)) {
+            return;
+        }
+
         switch (command.getType()) {
             case Command.TYPE_IDLE:
             case Command.TYPE_UNDEFINED:

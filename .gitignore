@@ -72,6 +72,7 @@ tmp/
 fabric.properties
 *BAK.java
 hs_err_pid*.log
+replay_pid*.log
 
 # SmartFin: logo source artwork (derived icons/banners live in res/)
 Logo/

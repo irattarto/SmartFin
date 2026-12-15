@@ -258,7 +258,6 @@
     <string name="news_row_name">Lajme</string>
     <string name="breaking_news_row_name">Lajmet e fundit</string>
     <string name="covid_news_row_name">Lajme rreth COVID-19</string>
-    <string name="enable_voice_search">Aktivizo kërkimin me zë (kërkohet mbështetja e firmuerit)</string>
     <string name="subscribe_unsubscribe_from_channel">Abonohu/Anulo abonimin në kanal</string>
     <string name="app_backup_restore">Bej/Rikthe një kopje rezerve</string>
     <string name="app_backup">Bëj një kopje rezervë të të dhënave të aplikacionit</string>
@@ -560,7 +559,6 @@
     <string name="unlock_all_formats_desc">Në disa pajisje firmueri njofton gabimisht disa formate si të pambështetura, edhe pse janë.\n(për shembull, televizorët e mençur 1080p priten që të njoftojnë 4k si të pambështetur).</string>
     <string name="okhttp_desc">Ky motor rrjeti është më i ngadalti, por ka qëndrueshmëri të mirë.</string>
     <string name="select_channel_section">Hap seksionin përkatës kur aplikacioni të jetë nisur nga Kanalet ATV</string>
-    <string name="enable_voice_search_desc">Aplikacioni zyrtar do të zëvendësohet nga një e ashtuquajtur \"urë\"\. Një urë ndihmon në kalimin e kërkesave globale të kërkimit në aplikacionin tonë.</string>
     <string name="enable_master_password">Aktivizo fjalëkalimin kryesor.</string>
     <string name="enter_master_password">Fut fjalëkalimin kryesor</string>
     <string name="disable_stream_buffer">Çaktivizo buferin në transmetime</string>
@@ -738,7 +736,6 @@
     <string name="player_time_stretching_desc">E mban zërin natyral kur ndryshon shpejtësia. Mund ta ulë ndjeshëm performancën në disa pajisje.</string>
     <string name="queue_respects_playback_mode">Radha respekton mënyrën e luajtjes</string>
     <string name="ignore_short_segments">Injoro segmentet e shkurtra</string>
-    <string name="install_bridge">Instalo urën ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Rregullo Abonimet dhe Kanalet bosh</string>
     <string name="local_backup_not_supported">Kopja rezervë automatike në Android TV 11+ nuk mbështetet për shkak të kufizimeve të sistemit. Përdor GDrive.</string>
     <string name="rounded_card_corners">Cepa të rrumbullakosur të kartave</string>
