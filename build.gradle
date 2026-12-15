@@ -58,6 +58,7 @@ allprojects {
         resolutionStrategy.force 'androidx.annotation:annotation:' + annotationXVersion
         // SmartFin: json-path brings a version with CVE-2024-57699
         resolutionStrategy.force 'net.minidev:json-smart:' + jsonSmartVersion
+        resolutionStrategy.force 'com.google.guava:guava:' + guavaVersion // SmartFin: androidx.javascriptengine brings 32.0.1
         resolutionStrategy.force 'junit:junit:' + junitVersion // SmartFin: Robolectric needs 4.13+
         // Downgrade Cronet version for cronet-okhttp
         resolutionStrategy.force 'org.chromium.net:cronet-api:' + cronetApiVersion
